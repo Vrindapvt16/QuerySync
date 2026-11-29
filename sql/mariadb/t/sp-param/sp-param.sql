@@ -1,48 +1,131 @@
---source include/test_db_charset_latin1.inc
+-- sp-param.sql
+-- Runnable copy of mysql-test/suite/compat/oracle/t/sp-param.test
+-- Converted for the mariadb command-line client.
+-- Marks used: "(added)" = new line, "removed:" = test-framework command,
+-- "expected error:" = the original test expects this statement to fail,
+-- "reconstructed" = rebuilt from the .result because the include file
+-- was not available, "expanded" = include file pasted in by hand.
+-- Changes:
+--  * include/test_db_charset_*.inc replaced by a throwaway database
+--  * sp-param.inc expanded by hand for the 8 types (Part A)
+--  * the CREATE FUNCTION in Part A is wrapped in DELIMITER / (added)
+--  * include/keyword_non_reserved.inc reconstructed from the .result
+--  * SET sql_mode=DEFAULT became SET sql_mode='' (plain MariaDB mode)
+--  * ps-protocol switches removed
+--  * # comments turned into -- # comments
+-- Run in a fresh client session. The script ends in sql_practice.
+
+DROP DATABASE IF EXISTS sp_param_test;
+CREATE DATABASE sp_param_test CHARACTER SET latin1 COLLATE latin1_swedish_ci;
+USE sp_param_test;
 
 SET sql_mode=ORACLE;
 
---echo #
---echo # MDEV-10596 Allow VARCHAR and VARCHAR2 without length as a data type of routine parameters and in RETURN clause
---echo #
+-- #
+-- # MDEV-10596 Allow VARCHAR and VARCHAR2 without length as a data type of routine parameters and in RETURN clause
+-- #
 
---let type = CHAR
---let length = 2000
---source sp-param.inc
+-- expanded: sp-param.inc, type = CHAR, length = 2000
+DELIMITER /
+CREATE FUNCTION f1(param CHAR) RETURN CHAR AS BEGIN RETURN param; END;
+/
+DELIMITER ;
+SHOW CREATE FUNCTION f1;
+SELECT LENGTH(f1(REPEAT('a',2000)));
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',2000)) AS a;
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+DROP FUNCTION f1;
 
---let type = NCHAR
---let length = 2000
---source sp-param.inc
+-- expanded: type = NCHAR, length = 2000
+DELIMITER /
+CREATE FUNCTION f1(param NCHAR) RETURN NCHAR AS BEGIN RETURN param; END;
+/
+DELIMITER ;
+SHOW CREATE FUNCTION f1;
+SELECT LENGTH(f1(REPEAT('a',2000)));
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',2000)) AS a;
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+DROP FUNCTION f1;
 
---let type = BINARY
---let length = 2000
---source sp-param.inc
+-- expanded: type = BINARY, length = 2000
+DELIMITER /
+CREATE FUNCTION f1(param BINARY) RETURN BINARY AS BEGIN RETURN param; END;
+/
+DELIMITER ;
+SHOW CREATE FUNCTION f1;
+SELECT LENGTH(f1(REPEAT('a',2000)));
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',2000)) AS a;
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+DROP FUNCTION f1;
 
---let type = VARCHAR
---let length = 4000
---source sp-param.inc
+-- expanded: type = VARCHAR, length = 4000
+DELIMITER /
+CREATE FUNCTION f1(param VARCHAR) RETURN VARCHAR AS BEGIN RETURN param; END;
+/
+DELIMITER ;
+SHOW CREATE FUNCTION f1;
+SELECT LENGTH(f1(REPEAT('a',4000)));
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a;
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+DROP FUNCTION f1;
 
---let type = VARCHAR2
---let length = 4000
---source sp-param.inc
+-- expanded: type = VARCHAR2, length = 4000
+DELIMITER /
+CREATE FUNCTION f1(param VARCHAR2) RETURN VARCHAR2 AS BEGIN RETURN param; END;
+/
+DELIMITER ;
+SHOW CREATE FUNCTION f1;
+SELECT LENGTH(f1(REPEAT('a',4000)));
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a;
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+DROP FUNCTION f1;
 
---let type = NVARCHAR
---let length = 4000
---source sp-param.inc
+-- expanded: type = NVARCHAR, length = 4000
+DELIMITER /
+CREATE FUNCTION f1(param NVARCHAR) RETURN NVARCHAR AS BEGIN RETURN param; END;
+/
+DELIMITER ;
+SHOW CREATE FUNCTION f1;
+SELECT LENGTH(f1(REPEAT('a',4000)));
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a;
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+DROP FUNCTION f1;
 
---let type = VARBINARY
---let length = 4000
---source sp-param.inc
+-- expanded: type = VARBINARY, length = 4000
+DELIMITER /
+CREATE FUNCTION f1(param VARBINARY) RETURN VARBINARY AS BEGIN RETURN param; END;
+/
+DELIMITER ;
+SHOW CREATE FUNCTION f1;
+SELECT LENGTH(f1(REPEAT('a',4000)));
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a;
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+DROP FUNCTION f1;
 
---let type = RAW
---let length = 4000
---source sp-param.inc
+-- expanded: type = RAW, length = 4000
+DELIMITER /
+CREATE FUNCTION f1(param RAW) RETURN RAW AS BEGIN RETURN param; END;
+/
+DELIMITER ;
+SHOW CREATE FUNCTION f1;
+SELECT LENGTH(f1(REPEAT('a',4000)));
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a;
+SHOW CREATE TABLE t1;
+DROP TABLE t1;
+DROP FUNCTION f1;
 
---echo
---echo MDEV-13919 sql_mode=ORACLE: Derive length of VARCHAR SP parameters with no length from actual parameters
---echo
+-- 
+-- MDEV-13919 sql_mode=ORACLE: Derive length of VARCHAR SP parameters with no length from actual parameters
+-- 
 set sql_mode= 'oracle,strict_trans_tables';
-delimiter /;
+DELIMITER /
 CREATE OR REPLACE PROCEDURE p1(pinout INOUT varchar, pin IN varchar)
 AS
 BEGIN
@@ -56,7 +139,7 @@ begin
   call p1(w,'0123456789');
 end;
 /
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 declare w varchar(5);
 begin
   call p1(w,'0123456789');
@@ -68,7 +151,7 @@ begin
   call p1(w,'0123456789');
 end;
 /
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 declare w varchar(8);
 begin
   w:='aaa';
@@ -83,7 +166,7 @@ begin
   select length(pout);
 end;
 /
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 declare str varchar(6000);
         pout varchar(4000);
 begin
@@ -100,7 +183,7 @@ begin
   select length(pout);
 end;
 /
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 declare str text(80000);
         pout text(80000);
 begin
@@ -119,15 +202,15 @@ end;
 /
 drop procedure p1
 /
-DELIMITER ;/
+DELIMITER ;
 
 
-#
-# Procedure, non-strict mode
-#
+-- #
+-- # Procedure, non-strict mode
+-- #
 
 SET sql_mode=ORACLE;
-DELIMITER /;
+DELIMITER /
 CREATE PROCEDURE p1(pinout INOUT varchar, pin IN varchar)
 AS
 BEGIN
@@ -144,19 +227,19 @@ BEGIN
   SELECT LENGTH(pinout);
 END;
 /
-DELIMITER ;/
+DELIMITER ;
 CALL p2(10);
 CALL p2(11);
 DROP PROCEDURE p1;
 DROP PROCEDURE p2;
 
 
-#
-# Function, not-strict mode
-#
+-- #
+-- # Function, not-strict mode
+-- #
 
 SET sql_mode=ORACLE;
-DELIMITER /;
+DELIMITER /
 CREATE FUNCTION f1(pin VARCHAR, padlen INT) RETURN TEXT
 AS
 BEGIN
@@ -170,19 +253,19 @@ BEGIN
   SELECT LENGTH(f1(str,padlen));
 END;
 /
-DELIMITER ;/
+DELIMITER ;
 CALL p2(65535);
 CALL p2(65536);
 DROP PROCEDURE p2;
 DROP FUNCTION f1;
 
 
-#
-# Procedure, utf8mb3 formal parameter, latin actual parameter
-#
+-- #
+-- # Procedure, utf8mb3 formal parameter, latin actual parameter
+-- #
 
 SET sql_mode='ORACLE,STRICT_TRANS_TABLES';
-DELIMITER /;
+DELIMITER /
 CREATE PROCEDURE p1(pinout INOUT VARCHAR CHARACTER SET utf8mb3,
                     pin IN VARCHAR CHARACTER SET utf8mb3)
 AS
@@ -199,22 +282,22 @@ BEGIN
   SELECT length(pout);
 END;
 /
-DELIMITER ;/
+DELIMITER ;
 CALL p2(21844);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(21845);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(21846);
 DROP PROCEDURE p2;
 DROP PROCEDURE p1;
 
 
-#
-# Procedure, utf8mb3 formal parameter, utf8mb3 actual parameter
-#
+-- #
+-- # Procedure, utf8mb3 formal parameter, utf8mb3 actual parameter
+-- #
 
 SET sql_mode='ORACLE,STRICT_TRANS_TABLES';
-DELIMITER /;
+DELIMITER /
 CREATE PROCEDURE p1(pinout INOUT VARCHAR CHARACTER SET utf8mb3,
                     pin IN VARCHAR CHARACTER SET utf8mb3)
 AS
@@ -231,22 +314,22 @@ BEGIN
   SELECT length(pout);
 END;
 /
-DELIMITER ;/
+DELIMITER ;
 CALL p2(21844);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(21845);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(21846);
 DROP PROCEDURE p2;
 DROP PROCEDURE p1;
 
 
-#
-# Function, latin1 formal parameter, latin1 actual parameter
-#
+-- #
+-- # Function, latin1 formal parameter, latin1 actual parameter
+-- #
 
 SET sql_mode='ORACLE,STRICT_TRANS_TABLES';
-DELIMITER /;
+DELIMITER /
 CREATE FUNCTION f1(pin VARCHAR CHARACTER SET latin1, padlen INT) RETURN TEXT
 AS
 BEGIN
@@ -260,26 +343,26 @@ BEGIN
   SELECT LENGTH(f1(str,padlen));
 END;
 /
-DELIMITER ;/
+DELIMITER ;
 CALL p2(65532);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(65533);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(65534);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(65535);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(65536);
 DROP PROCEDURE p2;
 DROP FUNCTION f1;
 
 
-#
-# Function, utf8mb3 formal parameter, utf8mb3 actual parameter
-#
+-- #
+-- # Function, utf8mb3 formal parameter, utf8mb3 actual parameter
+-- #
 
 SET sql_mode='ORACLE,STRICT_TRANS_TABLES';
-DELIMITER /;
+DELIMITER /
 CREATE FUNCTION f1(pin VARCHAR CHARACTER SET utf8mb3, padlen INT) RETURN TEXT
 AS
 BEGIN
@@ -293,22 +376,22 @@ BEGIN
   SELECT LENGTH(f1(str,padlen));
 END;
 /
-DELIMITER ;/
+DELIMITER ;
 CALL p2(21844);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(21845);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(21846);
 DROP PROCEDURE p2;
 DROP FUNCTION f1;
 
 
-#
-# Function, utf8mb3 formal parameter, latin1 actual parameter
-#
+-- #
+-- # Function, utf8mb3 formal parameter, latin1 actual parameter
+-- #
 
 SET sql_mode='ORACLE,STRICT_TRANS_TABLES';
-DELIMITER /;
+DELIMITER /
 CREATE FUNCTION f1(pin VARCHAR CHARACTER SET utf8mb3, padlen INT) RETURN TEXT
 AS
 BEGIN
@@ -322,22 +405,22 @@ BEGIN
   SELECT LENGTH(f1(str,padlen));
 END;
 /
-DELIMITER ;/
+DELIMITER ;
 CALL p2(21844);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(21845);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(21846);
 DROP PROCEDURE p2;
 DROP FUNCTION f1;
 
 
-#
-# Function, latin1 formal parameter, utf8mb3 actual parameter
-#
+-- #
+-- # Function, latin1 formal parameter, utf8mb3 actual parameter
+-- #
 
 SET sql_mode='ORACLE,STRICT_TRANS_TABLES';
-DELIMITER /;
+DELIMITER /
 CREATE FUNCTION f1(pin VARCHAR CHARACTER SET latin1, padlen INT) RETURN TEXT
 AS
 BEGIN
@@ -351,32 +434,33 @@ BEGIN
   SELECT LENGTH(f1(str,padlen));
 END;
 /
-DELIMITER ;/
+DELIMITER ;
 CALL p2(65532);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(65533);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(65534);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(65535);
---error ER_DATA_TOO_LONG
+-- expected error: ER_DATA_TOO_LONG
 CALL p2(65536);
 DROP PROCEDURE p2;
 DROP FUNCTION f1;
 
---source include/test_db_charset_restore.inc
+-- (replaces include/test_db_charset_restore.inc)
+ALTER DATABASE sp_param_test CHARACTER SET utf8mb4 COLLATE utf8mb4_uca1400_ai_ci;
 
---echo # 
---echo # MDEV-34316 sql_mode=ORACLE: Ignore the NOCOPY keyword in stored routine parameters
---echo # 
+-- # 
+-- # MDEV-34316 sql_mode=ORACLE: Ignore the NOCOPY keyword in stored routine parameters
+-- # 
 
 SET sql_mode=ORACLE;
 
---echo # 
---echo # sql_mode=ORACLE. Test with function
---echo # 
+-- # 
+-- # sql_mode=ORACLE. Test with function
+-- # 
 
-DELIMITER /;
+DELIMITER /
 
 CREATE OR REPLACE FUNCTION example_func(
   p_in1 IN VARCHAR(255),
@@ -392,15 +476,15 @@ BEGIN
 END;
 /
 
-DELIMITER ;/
+DELIMITER ;
 
 DROP FUNCTION example_func;
 
---echo # 
---echo # sql_mode=ORACLE. Test with procedure
---echo # 
+-- # 
+-- # sql_mode=ORACLE. Test with procedure
+-- # 
 
-DELIMITER /;
+DELIMITER /
 
 CREATE OR REPLACE PROCEDURE example_proc(
   p_in1 IN VARCHAR(255),
@@ -415,143 +499,157 @@ BEGIN
 END;
 /
 
-DELIMITER ;/
+DELIMITER ;
 
 DROP PROCEDURE example_proc;
 
-SET sql_mode=DEFAULT;
-DELIMITER $$;
+-- (changed from SET sql_mode=DEFAULT: DEFAULT gives ORACLE mode on this server)
+SET sql_mode='';
+DELIMITER $$
 
---echo # 
---echo # sql_mode=DEFAULT to perform the negative test case. Test with function, IN NOCOPY
---echo # 
+-- # 
+-- # sql_mode=DEFAULT to perform the negative test case. Test with function, IN NOCOPY
+-- # 
 
---error ER_UNKNOWN_DATA_TYPE
+-- expected error: ER_UNKNOWN_DATA_TYPE
 CREATE OR REPLACE FUNCTION example_func(IN NOCOPY p_in INT) RETURNS INT
 BEGIN
   RETURN 0;
 END;
 $$
 
---echo # 
---echo # sql_mode=DEFAULT to perform the negative test case. Test with function, OUT NOCOPY
---echo # 
+-- # 
+-- # sql_mode=DEFAULT to perform the negative test case. Test with function, OUT NOCOPY
+-- # 
 
---error ER_UNKNOWN_DATA_TYPE
+-- expected error: ER_UNKNOWN_DATA_TYPE
 CREATE OR REPLACE FUNCTION example_func(OUT NOCOPY p_out INT) RETURNS INT
 BEGIN
   RETURN 0;
 END;
 $$
 
---echo # 
---echo # sql_mode=DEFAULT to perform the negative test case. Test with function, INOUT NOCOPY
---echo # 
+-- # 
+-- # sql_mode=DEFAULT to perform the negative test case. Test with function, INOUT NOCOPY
+-- # 
 
---error ER_UNKNOWN_DATA_TYPE
+-- expected error: ER_UNKNOWN_DATA_TYPE
 CREATE OR REPLACE FUNCTION example_func(INOUT NOCOPY p_inout INT) RETURNS INT
 BEGIN
   RETURN 0;
 END;
 $$
 
---echo # 
---echo # sql_mode=DEFAULT to perform the negative test case. Test with procedure, IN NOCOPY
---echo # 
+-- # 
+-- # sql_mode=DEFAULT to perform the negative test case. Test with procedure, IN NOCOPY
+-- # 
 
---error ER_UNKNOWN_DATA_TYPE
+-- expected error: ER_UNKNOWN_DATA_TYPE
 CREATE OR REPLACE PROCEDURE example_proc(IN NOCOPY p_in INT)
 BEGIN
 END;
 $$
 
---echo # 
---echo # sql_mode=DEFAULT to perform the negative test case. Test with procedure, OUT NOCOPY
---echo # 
+-- # 
+-- # sql_mode=DEFAULT to perform the negative test case. Test with procedure, OUT NOCOPY
+-- # 
 
---error ER_UNKNOWN_DATA_TYPE
+-- expected error: ER_UNKNOWN_DATA_TYPE
 CREATE OR REPLACE PROCEDURE example_proc(OUT NOCOPY p_out INT)
 BEGIN
 END;
 $$
 
---echo # 
---echo # sql_mode=DEFAULT to perform the negative test case. Test with procedure, INOUT NOCOPY
---echo # 
+-- # 
+-- # sql_mode=DEFAULT to perform the negative test case. Test with procedure, INOUT NOCOPY
+-- # 
 
---error ER_UNKNOWN_DATA_TYPE
+-- expected error: ER_UNKNOWN_DATA_TYPE
 CREATE OR REPLACE PROCEDURE example_proc(INOUT NOCOPY p_inout INT)
 BEGIN
 END;
 $$
 
-DELIMITER ;$$
+DELIMITER ;
 
 
---echo #
---echo # MDEV-35229 NOCOPY has become reserved word bringing wide incompatibility
---echo #
+-- #
+-- # MDEV-35229 NOCOPY has become reserved word bringing wide incompatibility
+-- #
 
 SET sql_mode=ORACLE;
---let keyword=nocopy
---source include/keyword_non_reserved.inc
 
-# Statements like "CREATE FUNCTION nocopy" and "SELECT nocopy()" below
-# erroneously print a warning:
-#   This function 'nocopy' has the same name as a native function
-# Though it's not really a function, it's just a keyword.
-# The warning is not printed with ps protocol. Let's disable ps protocol.
+-- reconstructed from the .result, include/keyword_non_reserved.inc not available
+CREATE TABLE nocopy (a INT);
+DROP TABLE nocopy;
+CREATE TABLE t1 (nocopy int);
+SELECT nocopy AS nocopy FROM t1 AS nocopy;
+DROP TABLE t1;
+CREATE TABLE nocopy (nocopy INT);
+CREATE TRIGGER nocopy AFTER INSERT ON nocopy FOR EACH ROW BEGIN END;
+DROP TRIGGER nocopy;
+DROP TABLE nocopy;
+PREPARE nocopy FROM 'select 1';
+EXECUTE nocopy;
+DEALLOCATE PREPARE nocopy;
 
---disable_ps_protocol
+-- Statements like "CREATE FUNCTION nocopy" and "SELECT nocopy()" below
+-- erroneously print a warning:
+--   This function 'nocopy' has the same name as a native function
+-- Though it is not really a function, it is just a keyword.
+-- The warning is not printed with ps protocol. The original test disables
+-- ps protocol here.
 
-# nocopy is a parameter name
-DELIMITER $$;
+-- removed: --disable_ps_protocol
+
+-- nocopy is a parameter name
+DELIMITER $$
 CREATE FUNCTION nocopy (nocopy INT) RETURN INT AS
 BEGIN
   RETURN nocopy;
 END;
 $$
-DELIMITER ;$$
+DELIMITER ;
 SELECT nocopy(1);
 DROP FUNCTION nocopy;
 
-# The first nocopy is a parameter name, the second nocopy - is the mode
-DELIMITER $$;
+-- The first nocopy is a parameter name, the second nocopy is the mode
+DELIMITER $$
 CREATE FUNCTION nocopy (nocopy nocopy INT) RETURN INT AS
 BEGIN
   RETURN nocopy;
 END;
 $$
-DELIMITER ;$$
+DELIMITER ;
 SELECT nocopy(1);
 DROP FUNCTION nocopy;
 
---enable_ps_protocol
+-- removed: --enable_ps_protocol
 
 
-# nocopy is a parameter name
-DELIMITER $$;
+-- nocopy is a parameter name
+DELIMITER $$
 CREATE PROCEDURE nocopy (nocopy INT) AS
 BEGIN
   SELECT nocopy;
 END;
 $$
-DELIMITER ;$$
+DELIMITER ;
 CALL nocopy(1);
 DROP PROCEDURE nocopy;
 
-# The first nocopy is a parameter name, the second nocopy - is the mode
-DELIMITER $$;
+-- The first nocopy is a parameter name, the second nocopy is the mode
+DELIMITER $$
 CREATE PROCEDURE nocopy (nocopy nocopy INT) AS
 BEGIN
   SELECT nocopy;
 END;
 $$
-DELIMITER ;$$
+DELIMITER ;
 CALL nocopy(1);
 DROP PROCEDURE nocopy;
 
-DELIMITER $$;
+DELIMITER $$
 DECLARE
   nocopy INT := 1;
 BEGIN
@@ -563,9 +661,12 @@ BEGIN
   END LOOP;
 END;
 $$
-DELIMITER ;$$
+DELIMITER ;
 
 
---echo #
---echo # End of 11.7 tests
---echo #
+-- #
+-- # End of 11.7 tests
+-- #
+
+-- (added) go back to the normal working database
+USE sql_practice;
