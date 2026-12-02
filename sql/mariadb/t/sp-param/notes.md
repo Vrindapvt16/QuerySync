@@ -1,23 +1,26 @@
-# sp-param (Parts 1-2: MDEV-10596, MDEV-13919)
+# sp-param (MDEV-10596, MDEV-13919, MDEV-34316, MDEV-35229)
 
-Status: baseline done and matching the .result. Variations not started. No confirmed gaps.
-Not yet written up: Part 3 (MDEV-34316, NOCOPY) and Part 4 (MDEV-35229, NOCOPY as a name).
+Status: baseline done for all four parts and matching the .result. Variations run on MariaDB and the key claims checked in Oracle. Gaps: SPP-G1 (named notation, confirmed), SPP-G2 (silent truncation, confirmed for CHAR and VARCHAR), SPP-G3 (NOCOPY ignored, low impact).
 
 ## Source
 - Test: mysql-test/suite/compat/oracle/t/sp-param.test
 - Result: mysql-test/suite/compat/oracle/r/sp-param.result
-- Include: sp-param.inc (expanded by hand for 8 types), include/test_db_charset_latin1.inc and test_db_charset_restore.inc (replaced, see below)
+- Include: sp-param.inc (expanded by hand for 8 types), include/test_db_charset_latin1.inc and test_db_charset_restore.inc (replaced by a latin1 database), include/keyword_non_reserved.inc (not available, reconstructed from the .result)
 - Branch / commit: TODO (fill in)
-- MDEV refs in scope: MDEV-10596, MDEV-13919
+- MDEV refs: MDEV-10596, MDEV-13919, MDEV-34316, MDEV-35229
 
 ## Environment
 - MariaDB 11.8.9, container mariadb-oracle-mode, sql_mode ORACLE (strict blocks use ORACLE,STRICT_TRANS_TABLES)
 - Runnable file: sp-param.sql, run with SOURCE in database sp_param_test (created as latin1, like the original test database)
 - Client connection was utf8mb4 (utf8mb4_uca1400_ai_ci)
+- Variations were run in container mariadb-oracle-mode-12. TODO: confirm the server version with SELECT VERSION() and whether the baseline ran there too.
+- Oracle checks: container oracle-free (Oracle AI Database 26ai Free 23.26.3, FREEPDB1), SQL*Plus, script oracle_checks.sql
 
 ## What the test checks
 - MDEV-10596: routine parameters and RETURN can use CHAR, NCHAR, BINARY, VARCHAR, VARCHAR2, NVARCHAR, VARBINARY, RAW without a length.
 - MDEV-13919: for a VARCHAR parameter without a length, the usable length comes from the variable passed in. Too long a value gives error 1406 (strict) or truncation plus warning 1265 (non-strict).
+- MDEV-34316: Oracle mode accepts the NOCOPY keyword in parameter lists and ignores it. Plain mode does not.
+- MDEV-35229: NOCOPY can still be used as an ordinary name in Oracle mode.
 
 ## Baseline result
 ### Part 1 (MDEV-10596)
@@ -77,29 +80,72 @@ Strict mode, character-set blocks (last length that works; the next one gives 14
 - Observed: the limit follows the formal parameter's character set, not the actual variable's.
 - Inference (not tested separately): 21844 x 3 bytes = 65532, so the limit looks like a byte limit of about 65532 per parameter.
 
+### Part 3 (MDEV-34316, NOCOPY keyword)
+| Case | .result | Observed | Same? |
+|---|---|---|---|
+| Oracle mode: function with IN, OUT, IN OUT, INOUT, each with and without NOCOPY | created, no error | created, no error | yes |
+| Oracle mode: procedure with the same 8 forms | created, no error | created, no error | yes |
+| Plain mode (sql_mode=''): 6 statements with IN / OUT / INOUT NOCOPY | error 4161, Unknown data type | error 4161, Unknown data type ('p_in', 'p_out', 'p_inout') | yes |
+
+- Inference from the error text: in plain mode NOCOPY is read as the parameter name, so the next word (p_in) is taken as the type. The keyword is not rejected as such, it is just not recognized.
+- Limit of the test: it only creates and drops the routines. It never calls them, so "ignored" here means "accepted", not "has no effect on behavior". Variation SPP-C1 covers this.
+- NOCOPY is also accepted after plain IN. Oracle only allows NOCOPY after OUT or IN OUT (documentation, to verify). See SPP-P3.
+
+### Part 4 (MDEV-35229, NOCOPY as a name)
+- The include file was not available, so these statements were rebuilt from the .result. "Matches" means matches the .result. The rebuilt statements are not the original.
+- Worked without error in Oracle mode: table name, column name, table alias and column alias, trigger name, prepared statement name, function name, procedure name, parameter name, NOCOPY used as the mode word after a parameter named nocopy, local variable and label in an anonymous block. All results match the .result.
+- Note 1585 ("same name as a native function") appears on CREATE FUNCTION nocopy and on SELECT nocopy(1). The .result shows it too, and the test comment itself calls it erroneous. Known quirk, not our finding. The warning text is taken from the .result, the terminal only showed "1 warning".
+
 ## Variations
-Not started. Candidate ideas, all untested:
+MariaDB run in one pass (variations.sql). Oracle column: "tested" = run in the Oracle container (oracle_checks.sql); "documentation" = not tested.
 
 | ID | Input | Oracle | MariaDB | Same? |
 |---|---|---|---|---|
-| SPP-V1 | 2001 chars into a CHAR-parameter function, 4001 into a VARCHAR one | expectation (documentation, verify): no 2000/4000 cap, size comes from the caller, up to 32767 bytes | not run | - |
-| SPP-V2 | same as V1 in non-strict mode: truncation or error? | not run | not run | - |
+| SPP-S1 | parameter DEFAULT 'x' and q := 5, call with 0, 1, 2 arguments | accepts (documentation) | works: (x,5), (abc,5), (abc,7) | yes |
+| SPP-S2 | named notation in CALL: ps2(pb => 'b', pa => 'a') | tested: accepts, prints pa=a pb=b | error 1054, Unknown column 'pb' | no |
+| SPP-S2b | named notation inside a block | tested (same call): accepts | error 1327, Undeclared variable: pb | no |
+| SPP-S2c | named notation in a function call in SELECT | accepts (documentation) | error 1064, syntax error near '=>' | no |
+| SPP-S3 | function with an OUT parameter, called from a block | allowed from PL/SQL (documentation) | works: r = 2, o = 2 | yes |
+| SPP-D1 | CHAR parameter, 2001 chars, SELECT form, non-strict and strict | not compared (SQL context, see D1b) | 2000 + warning 1265 in both modes | not compared |
+| SPP-D1b | same, local variable inside a block, strict | tested: length 2001 | 2000 + warning 1265 | no |
+| SPP-D2 | VARCHAR parameter, 4001 chars, SELECT form, both modes | not compared (SQL context, see D2b) | 4000 + warning 1265 in both modes | not compared |
+| SPP-D2b | same, local variable inside a block, strict | tested: length 4001 | 4000 + warning 1265 | no |
+| SPP-D3 | value of an OUT parameter at entry | NULL (expectation) | NULL; caller's variable is 1 after the call | yes |
+| SPP-D4 | OUT parameter after an unhandled error | tested: v stays 0 | v stays 0 | yes |
+| SPP-D4b | same with OUT NOCOPY | tested: v = 1 | v stays 0 (NOCOPY ignored) | no |
+| SPP-P1 | VARCHAR2(10) with a size in a parameter | tested: rejected, PLS-00103, object INVALID | accepted | no |
+| SPP-P2 | INOUT instead of IN OUT | tested: rejected, PLS-00103, object INVALID | accepted | no |
+| SPP-P3 | IN NOCOPY | tested: rejected, PLS-00103, object INVALID | accepted | no |
+| SPP-C1 | OUT NOCOPY parameter returns its value | returns value (documentation) | 42 | yes |
 
-## Gap candidates (ranked)
-- None confirmed.
-- Hypothesis only: MariaDB's 2000/4000 default maximum may differ from Oracle taking the caller's size (SPP-V1). If a value is cut off silently in non-strict mode, that would be a silent difference. Do not call it a gap before it is run.
+Notes:
+- The same unsupported feature (S2, S2b, S2c) shows three different errors depending on the call form. The error code alone does not classify a case.
+- The first run of P1 to P3 had no DELIMITER, so the client cut the statements. That was a script mistake. The results above are from the fixed run.
+- Oracle stores a procedure with compile errors as an INVALID object ("created with compilation errors"). Rejected here means PLS-00103 plus status INVALID.
+- Pattern across the baseline and these runs (inference, limited cases): strict mode raises 1406 when a value is assigned to a variable that is too small, including the copy-back of an INOUT parameter. It only warns (1265) when an argument is passed into a parameter that is too small.
+
+## Gap candidates (ranked by expected migration impact)
+1. SPP-G1, named notation (S2, S2b, S2c). Syntax gap, MariaDB fails in all three forms tested. Oracle accepts `=>` (tested for the CALL-style block form). Common in Oracle code. High impact.
+2. SPP-G2, silent truncation of arguments (D1b, D2b). MariaDB cuts an argument to 2000 (CHAR) or 4000 (VARCHAR) characters with only warning 1265, also in strict mode. Oracle keeps 2001 for CHAR inside a block (tested). For VARCHAR, MariaDB gives 4000 and Oracle 4001 in the same block form (D2b, tested). Silent data loss. High impact.
+3. SPP-G3, NOCOPY is ignored (D4b). After an unhandled error Oracle with NOCOPY leaves the caller's variable at 1 (tested), MariaDB leaves it at 0. A real behavioral difference, but Oracle's documentation does not guarantee this behavior, so code should not depend on it. Low impact.
 
 ## Low-impact differences
 - Character set columns in SHOW CREATE FUNCTION depend on the client connection, not on the feature.
+- SPP-P1 to P3 (confirmed in Oracle): MariaDB accepts parameter forms Oracle rejects (size in a parameter type, INOUT, IN NOCOPY). Low impact for migration, but MariaDB cannot be used to check that code is valid Oracle.
 
 ## Observations about the method
 - Include files matter. test_db_charset_latin1.inc makes the test database latin1. In a utf8mb4 database (sql_practice) the non-strict function test returned 16383 instead of 65532. That was a setup difference, not a finding.
-- In the interactive client, SOURCE continued after the expected 1406 errors. They do not stop the script there.
+- In the interactive client, SOURCE continued after the expected errors. They do not stop the script there.
 - Expected-error lines are comments in sp-param.sql, so each ERROR in the output must be checked against its "expected error" comment.
-- The warning text for the "1 warning" lines is not shown in the terminal. Use SHOW WARNINGS if the text matters; it is taken from the .result here.
+- A rebuilt include file (Part 4) gives a weaker baseline: it proves the .result, not the original test.
+- Inside blocks, SELECT is how MariaDB shows values. Oracle needs DBMS_OUTPUT.PUT_LINE, so some variations needed a small rewrite for the Oracle run (SIGNAL became RAISE_APPLICATION_ERROR).
+- SQL context and PL/SQL context are different in Oracle (a function called from SELECT has size limits on what it returns). Compare Oracle against the block form, not the SELECT form.
+- A multi-statement routine needs DELIMITER even for one-liners. A missing DELIMITER gives 1064 errors that look like findings but are not.
+- Document which container and version each run used. Two MariaDB containers exist, and the notes must say which one produced a result.
 
 ## Next steps
-- Fill in branch/commit.
-- Run SPP-V1 and SPP-V2 (one hour time-box for the file overall).
-- Write up Parts 3-4 (NOCOPY).
-- Check Oracle only for the claim in SPP-V1, if the variation shows a difference.
+- Confirm the MariaDB version and container for the baseline and the variations (SELECT VERSION()).
+- If the variations ran on the newer server, run S2 and D1b on 11.8.9 once, so the report can say whether a gap exists in both.
+- Search Jira (Compatibility label) for named parameters and for argument truncation.
+- Add SPP-G1, G2, G3 to the README gap list; fill in branch/commit.
+- Move to the next test file.
