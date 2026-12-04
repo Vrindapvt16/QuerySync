@@ -1,3 +1,62 @@
+# Findings: MariaDB sql_mode=ORACLE vs Oracle Database
+
+Seven topics from MariaDB's `compat/oracle` tests, each re-run on MariaDB and compared with
+Oracle AI Database 26ai Free 23.26.3, plus variations of our own. MariaDB 11.8.9 for
+type_number, type_varchar2, type_date and variables; 12.3.3 for func_to_date, sp-anonymous
+and sp-param (TO_DATE does not exist before 12.3). Newer builds were not retested.
+
+**How to read:** *Confirmed* = seen in a run. *Per documentation* / *not tested* = not run.
+**silent** = no error is raised (at most a warning). *Known* = a MariaDB ticket or mailing-list
+thread exists. Jira checks were quick keyword searches, so "no ticket found" is not proof that
+none exists.
+
+## Most interesting findings
+
+### 1. Wrong results or lost data, without an error
+- **A local variable named like a column wins inside a query.** `WHERE salary = 999` matched 2 rows
+  where Oracle matches 0 (Oracle per documentation). No ticket found.
+- **TO_DATE:** missing date parts default to today's date, where Oracle uses the 1st of the month.
+  An impossible date such as `2025-02-30` gives NULL plus a warning, even with `STRICT_ALL_TABLES`;
+  Oracle raises ORA-01839. No ticket found.
+- **Routine arguments are cut at 2000 (CHAR) or 4000 (VARCHAR) characters, with only warning 1265,**
+  where Oracle keeps them (tested on Oracle for the block form). In strict mode, copying a too-long
+  value back into a variable raises an error (1406), but passing it in only warns.
+- **`''` stays an empty string,** where Oracle makes it NULL (tested on Oracle). A separate
+  `EMPTY_STRING_IS_NULL` flag exists; `sql_mode=ORACLE` does not include it.
+- **Plain `NUMBER` is `DOUBLE`:** a 23-digit value keeps about 17 digits (Oracle keeps all 23,
+  tested). Intentional, but a migration risk for money and ID columns.
+- **`DATE - DATE` returns 81 instead of 11 days** (Oracle per documentation). Known: MDEV-19928,
+  a confirmed bug.
+
+### 2. Oracle syntax rejected, with no ticket found
+- `NUMBER(5,-2)` (negative scale) and `NUMBER(*,2)` (star precision): syntax error.
+- `NVARCHAR2(n)`: unknown data type (a 2018 comment on MDEV-10343 asks for it).
+- `VARCHAR2(n CHAR)` and `(n BYTE)`: syntax error (BYTE is related to MDEV-18687).
+- `procedure_name.variable` to reach a shadowed outer variable: error 1109.
+
+### 3. Oracle-side evidence that sharpens a known difference
+- After an unhandled error in an anonymous block, Oracle undoes only that block: an uncommitted
+  row from before the block survives (tested). MariaDB keeps the block's earlier statements. A 2018
+  developers' list thread describes this as Oracle rolling back the whole transaction.
+
+### 4. Reproduced and already tracked
+Named notation `name => value` (MDEV-19915, open bug), `PLS_INTEGER` (MDEV-35989), `CONSTANT`
+variables (MDEV-27505), qualified types in stored programs (MDEV-23353), one-argument TO_DATE
+(MDEV-38514), NOCOPY accepted and ignored (by design, MDEV-34316).
+
+## Contents
+| Topic | MariaDB | Main result |
+|---|---|---|
+| type_number | 11.8.9 | NUMBER maps to DOUBLE; negative scale and `*` precision rejected |
+| type_varchar2 | 11.8.9 | `''` is not NULL; CHAR/BYTE and NVARCHAR2 rejected |
+| type_date | 11.8.9 | DATE becomes datetime in Oracle mode; no new gap |
+| variables | 11.8.9 | local variable beats column name; `DATE - DATE` gives 81 |
+| func_to_date | 12.3.3 | missing parts default to today; invalid dates give NULL |
+| sp-anonymous | 12.3.3 | unhandled error leaves the block's earlier work in place |
+| sp-param | 12.3.3 | named notation fails; long arguments cut at 2000/4000 |
+
+
+
 ## type_number: NUMBER type mapping
 MariaDB 11.8.9 (sql_mode=ORACLE) vs Oracle AI Database 26ai Free 23.26.3.
 Tests how MariaDB maps Oracle's NUMBER when creating a table
@@ -49,6 +108,31 @@ safe and MariaDB to Oracle can fail for non-ASCII data.
 Jira: G2 (BYTE) is related to MDEV-18687; G3 (NVARCHAR2) was asked about in a 2018
 comment on MDEV-10343, with no separate ticket; G1 is covered by MariaDB's
 EMPTY_STRING_IS_NULL flag.
+
+## variables: assignment and PL/SQL variables
+MariaDB 11.8.9 (sql_mode=ORACLE); Oracle side from documentation unless marked
+(details: sql/mariadb/t/variables/notes.md).
+
+| Check | Oracle | MariaDB | Status |
+|---|---|---|---|
+| `:=` to a name with no local variable (`max_sort_length := 1030`) | compile error | sets the system variable (documented MariaDB feature) | Confirmed on MariaDB |
+| `DATE '2026-12-01' - DATE '2026-11-20'` (**silent**) | 11 days | 81, no error | Confirmed on MariaDB, known (MDEV-19928) |
+| local variable named like a column, `WHERE salary = 999` (**silent**) | column wins, 0 rows | variable wins, 2 rows | Confirmed on MariaDB |
+| `'abcdef'` into a `VARCHAR2(3)` variable | ORA-06502 | cut to 'abc', warning only | Confirmed on MariaDB |
+| assignment to an IN parameter | compile error (PLS-00363) | allowed | Confirmed on MariaDB |
+| `PLS_INTEGER` / `CONSTANT` variables | accepted | ERROR 4161 unknown data type | Confirmed, gap, known (MDEV-35989, MDEV-27505) |
+| `procedure_name.variable` to reach a shadowed variable | works | ERROR 1109 Unknown table | Confirmed, gap |
+| `'' IS NULL` (**silent**) | NULL (tested in type_varchar2) | not NULL | Confirmed |
+| NUMBER variables, 0.1 + 0.2 = 0.3 | equal | not equal (NUMBER is DOUBLE) | Confirmed on MariaDB |
+| `CREATE TABLE emp`, then `SELECT * FROM EMP` | works | ERROR 1146 with the Linux default lower_case_table_names=0 | Confirmed, server setting |
+| NULL in `\|\|` concatenation; FOR loop variable shadowing | same as MariaDB | same | Confirmed, same |
+
+The silent ones matter most: date subtraction returns a wrong number, and a local variable that shares
+a column's name changes which rows a query returns, neither with an error. The unsupported
+syntax (PLS_INTEGER, CONSTANT) at least fails loudly at CREATE time.
+
+Jira: date subtraction is tracked (MDEV-19928 confirmed bug, MDEV-34556); PLS_INTEGER (MDEV-35989) and
+CONSTANT (MDEV-27505) are tracked; no ticket found for variable-versus-column precedence.
 
 
 ## type_date: DATE and qualified types
