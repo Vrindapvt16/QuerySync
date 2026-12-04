@@ -2,10 +2,11 @@
 
 ## Source
 - Original: mysql-test/suite/compat/oracle/t/type_varchar2.test
-  (branch/commit: <fill in>)
-- References MDEV-11275 (sql_mode=ORACLE: CAST(..AS VARCHAR(N)))
+  (MariaDB/server, branch: main; file last changed in commit c0576ba,
+  MDEV-11275 "sql_mode=ORACLE: CAST(..AS VARCHAR(N))")
 - Baseline script: type_varchar2.sql (copy of the original, with comments added)
 - Variations: variations.sql
+  (additional tests created for this investigation)
 
 ## Environment
 - MariaDB 11.8.9, sql_mode=ORACLE, database sql_practice
@@ -16,7 +17,7 @@ How MariaDB's Oracle mode handles the Oracle type VARCHAR2: whether the
 name is usable as an identifier, how VARCHAR2(n) is translated, and how
 CAST to VARCHAR2 behaves with and without a length.
 
-## Baseline result (matches type_varchar2.result)
+## Baseline result
 | Test | MariaDB (Oracle mode) | Oracle |
 |---|---|---|
 | varchar2 as table/column name | accepted, int(11) | rejected, ORA-00903 |
@@ -53,11 +54,12 @@ CREATE TABLE failed; they are not separate findings.
 - Oracle: '' is stored as NULL. IS NULL is true and LENGTH is NULL.
 - MariaDB Oracle mode: '' stays an empty string. IS NULL is 0, LENGTH is 0.
 - No error or warning on either side.
+- MariaDB has a separate sql_mode flag, EMPTY_STRING_IS_NULL, that makes
+  '' behave as NULL (documented, not tested here). sql_mode=ORACLE alone
+  does not include it, so a migrated application must set it explicitly.
 - Consequence (Oracle documentation, not tested here): a NOT NULL column
   rejects '' in Oracle but accepts it in MariaDB, and WHERE col IS NULL
   finds blank strings in Oracle but not in MariaDB.
-- Not yet checked: whether this is intentional or already documented by
-  MariaDB for Oracle mode.
 
 ### G2: explicit length semantics, VARCHAR2(n CHAR) and (n BYTE) (S1), high impact
 - Oracle accepts both; MariaDB gives a syntax error.
@@ -83,6 +85,13 @@ CREATE TABLE failed; they are not separate findings.
   4000-byte limit (the limit depends on a server setting; this container
   uses the default).
 
+ ## Jira
+- G1: MariaDB documents a separate sql_mode flag, EMPTY_STRING_IS_NULL.
+- G2 (BYTE): related report MDEV-18687 (SQL_MODE=ORACLE fails to catch
+  keywords); status not checked.
+- G3 (NVARCHAR2): a 2018 comment on MDEV-10343 asks why NVARCHAR2 was not
+  added; no separate ticket found.
+
 ## Observations about the method
 - Client scripts: running the .sql file in SQL*Plus gives SP2-0158
   (SHOW CREATE TABLE) errors. These come from the client, not the Oracle
@@ -95,8 +104,5 @@ CREATE TABLE failed; they are not separate findings.
   that query also failed because CHAR_LENGTH is a MariaDB function
   (ORA-00904); the Oracle equivalent is LENGTH / LENGTHB.
 
-## Next steps
-- Search Jira for existing reports of G1, G2, G3; link if found
-- Re-test on a newer MariaDB build or main
-- Check whether varchar2 is also rejected as a column name in Oracle
-  (optional, low value)
+## Limits
+Run on MariaDB 11.8.9 only.
