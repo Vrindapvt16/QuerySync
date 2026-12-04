@@ -92,3 +92,47 @@ code relying on the error (for example in an exception handler) quietly gets NUL
 
 Jira: the one-argument gap relates to MDEV-38514; no ticket found for the other two
 (81 TO_DATE tickets since Oct 2025 checked).
+
+## sp-anonymous: anonymous blocks and transactions
+MariaDB 12.3.3 (sql_mode=ORACLE) vs Oracle AI Database 26ai Free 23.26.3
+(details: sql/mariadb/t/sp-anonymous/notes.md).
+
+| Check | Oracle | MariaDB | Status |
+|---|---|---|---|
+| `DECLARE ... BEGIN ... END` anonymous block | native syntax | accepted in ORACLE mode (`BEGIN NOT ATOMIC` needed outside it) | Confirmed on MariaDB |
+| ROLLBACK or COMMIT inside the block | acts on the session transaction (per documentation) | same | Confirmed on MariaDB |
+| Block inserts 20 twice, no handler (10 committed before) | ORA-00001, table has 10 (whole block undone) | error 1062, table has 10, 20 | Confirmed, difference (known) |
+| Same, with an uncommitted row 5 before the block | ORA-00001, table has 5, 10 (only the block undone) | not run | Confirmed on Oracle |
+| Same as the first, with `EXCEPTION WHEN OTHERS THEN NULL` | no error, table has 10, 20 | no error, table has 10, 20 | Confirmed, same |
+
+Both sides raise an error in the unhandled case, but MariaDB leaves the block's earlier
+statements in the open transaction while Oracle undoes the whole block (and only the block:
+an uncommitted row from before it survives). A client that only checks "did it fail" will not
+notice the partial data. This was raised on the developers' mailing list in April 2018;
+migrated code needs an explicit ROLLBACK or a handler.
+
+Jira: MDEV-10655 is the anonymous-block feature; no Jira ticket found for the rollback difference.
+
+## sp-param: routine parameters
+MariaDB 12.3.3 (sql_mode=ORACLE) vs Oracle AI Database 26ai Free 23.26.3
+(details: sql/mariadb/t/sp-param/notes.md).
+
+| Check | Oracle | MariaDB | Status |
+|---|---|---|---|
+| 8 types without a length in parameters and RETURN (CHAR, NCHAR, BINARY, VARCHAR, VARCHAR2, NVARCHAR, VARBINARY, RAW) | length taken from the argument | fixed lengths: 2000 (CHAR, NCHAR, BINARY) and 4000 (the others) | Confirmed, matches the test result |
+| Named notation `pb => 'b'` in CALL, in a block, in a function call | accepted (tested for the block form) | ERROR 1054 / 1327 / 1064 depending on the form | Confirmed, gap, known (MDEV-19915) |
+| 2001-character argument to a CHAR parameter, in a block, strict mode (**silent**) | 2001 kept | cut to 2000, warning 1265 only | Confirmed |
+| 4001-character argument to a VARCHAR parameter, same setup (**silent**) | 4001 kept | cut to 4000, warning 1265 only | Confirmed |
+| `NOCOPY` keyword | honoured as a hint | accepted and ignored (by design, MDEV-34316) | Confirmed, low impact |
+| OUT NOCOPY parameter after an unhandled error | caller's variable is 1 | caller's variable stays 0 | Confirmed, low impact |
+| `VARCHAR2(10)` in a parameter, `INOUT`, `IN NOCOPY` | rejected (PLS-00103, object INVALID) | accepted | Confirmed, low impact |
+
+The silent one matters most: an argument longer than 2000 (CHAR) or 4000 (VARCHAR) is cut without an
+error, while Oracle keeps it. In strict mode MariaDB raises an error when a too-long value is copied
+back into a variable (1406), but only a warning when it is passed in as an argument (1265). The CHAR
+cap comes from the mapping chosen in MDEV-10596; for VARCHAR, MDEV-13919 describes taking the length
+from the actual argument, which the 4001-character case does not show. Named notation is a common
+Oracle habit and fails in every form tested.
+
+Jira: named notation is tracked (MDEV-19915 open bug, MDEV-35965 and MDEV-38329 feature requests);
+the CHAR cap follows the MDEV-10596 mapping; NOCOPY is covered by MDEV-34316.

@@ -1,19 +1,19 @@
 # sp-param (MDEV-10596, MDEV-13919, MDEV-34316, MDEV-35229)
 
-Status: baseline done for all four parts and matching the .result. Variations run on MariaDB and the key claims checked in Oracle. Gaps: SPP-G1 (named notation, confirmed), SPP-G2 (silent truncation, confirmed for CHAR and VARCHAR), SPP-G3 (NOCOPY ignored, low impact).
+Status: baseline done for all four parts and matching the .result. Variations run on MariaDB and the key claims checked in Oracle. Gaps: SPP-G1 (named notation, confirmed, known), SPP-G2 (argument truncation, confirmed for CHAR and VARCHAR; the CHAR cap is a deliberate mapping), SPP-G3 (NOCOPY ignored, by design, low impact).
 
 ## Source
 - Test: mysql-test/suite/compat/oracle/t/sp-param.test
+  (MariaDB/server, branch: main; file last changed in commit 0350ad8,
+  MDEV-30041 "don't set utf8_is_utf8mb3 by default in the old-mode")
 - Result: mysql-test/suite/compat/oracle/r/sp-param.result
 - Include: sp-param.inc (expanded by hand for 8 types), include/test_db_charset_latin1.inc and test_db_charset_restore.inc (replaced by a latin1 database), include/keyword_non_reserved.inc (not available, reconstructed from the .result)
-- Branch / commit: TODO (fill in)
 - MDEV refs: MDEV-10596, MDEV-13919, MDEV-34316, MDEV-35229
 
 ## Environment
-- MariaDB 11.8.9, container mariadb-oracle-mode, sql_mode ORACLE (strict blocks use ORACLE,STRICT_TRANS_TABLES)
+- MariaDB 12.3.3, container mariadb-oracle-mode-12, sql_mode ORACLE (strict blocks use ORACLE,STRICT_TRANS_TABLES). Baseline and variations both ran here.
 - Runnable file: sp-param.sql, run with SOURCE in database sp_param_test (created as latin1, like the original test database)
 - Client connection was utf8mb4 (utf8mb4_uca1400_ai_ci)
-- Variations were run in container mariadb-oracle-mode-12. TODO: confirm the server version with SELECT VERSION() and whether the baseline ran there too.
 - Oracle checks: container oracle-free (Oracle AI Database 26ai Free 23.26.3, FREEPDB1), SQL*Plus, script oracle_checks.sql
 
 ## What the test checks
@@ -125,13 +125,18 @@ Notes:
 - Pattern across the baseline and these runs (inference, limited cases): strict mode raises 1406 when a value is assigned to a variable that is too small, including the copy-back of an INOUT parameter. It only warns (1265) when an argument is passed into a parameter that is too small.
 
 ## Gap candidates (ranked by expected migration impact)
-1. SPP-G1, named notation (S2, S2b, S2c). Syntax gap, MariaDB fails in all three forms tested. Oracle accepts `=>` (tested for the CALL-style block form). Common in Oracle code. High impact.
-2. SPP-G2, silent truncation of arguments (D1b, D2b). MariaDB cuts an argument to 2000 (CHAR) or 4000 (VARCHAR) characters with only warning 1265, also in strict mode. Oracle keeps 2001 for CHAR inside a block (tested). For VARCHAR, MariaDB gives 4000 and Oracle 4001 in the same block form (D2b, tested). Silent data loss. High impact.
-3. SPP-G3, NOCOPY is ignored (D4b). After an unhandled error Oracle with NOCOPY leaves the caller's variable at 1 (tested), MariaDB leaves it at 0. A real behavioral difference, but Oracle's documentation does not guarantee this behavior, so code should not depend on it. Low impact.
+1. SPP-G1, named notation (S2, S2b, S2c), known. Syntax gap, MariaDB fails in all three forms tested. Oracle accepts `=>` (tested for the CALL-style block form). Common in Oracle code. High impact. Already tracked (see Jira).
+2. SPP-G2, argument truncation (D1b, D2b). MariaDB cuts an argument to 2000 (CHAR) or 4000 (VARCHAR) characters with only warning 1265, also in strict mode, no error. Oracle keeps 2001 for CHAR inside a block (tested). For VARCHAR, MariaDB gives 4000 and Oracle 4001 in the same block form (D2b, tested). Data is lost without an error. High impact. The CHAR cap comes from the mapping chosen in MDEV-10596 (PL/SQL itself allows up to 32k, per MDEV-13919). For VARCHAR, MDEV-13919 describes the length being taken from the actual argument, which D2b does not show.
+3. SPP-G3, NOCOPY is ignored (D4b), by design (MDEV-34316). After an unhandled error Oracle with NOCOPY leaves the caller's variable at 1 (tested), MariaDB leaves it at 0. A real behavioral difference, but Oracle's documentation does not guarantee this behavior, so code should not depend on it. Low impact.
 
 ## Low-impact differences
 - Character set columns in SHOW CREATE FUNCTION depend on the client connection, not on the feature.
 - SPP-P1 to P3 (confirmed in Oracle): MariaDB accepts parameter forms Oracle rejects (size in a parameter type, INOUT, IN NOCOPY). Low impact for migration, but MariaDB cannot be used to check that code is valid Oracle.
+
+## Jira
+- G1: MDEV-19915 (Bug, Open: calling a procedure with "=>" in ORACLE mode gives the same error 1054 as S2), MDEV-35965 (Oracle: named and mixed notations for routine call parameters) and MDEV-38329 (named parameters in CALL, general request). Status of the last two not checked.
+- G2: the 2000/4000 mapping is defined in MDEV-10596; on the developers' list in 2017 the reporter said Oracle does not work this way. MDEV-13919 (closed) describes inheriting the length from the argument. No separate ticket for the truncation seen.
+- G3: MDEV-34316 (NOCOPY accepted and ignored in Oracle mode).
 
 ## Observations about the method
 - Include files matter. test_db_charset_latin1.inc makes the test database latin1. In a utf8mb4 database (sql_practice) the non-strict function test returned 16383 instead of 65532. That was a setup difference, not a finding.
@@ -143,9 +148,5 @@ Notes:
 - A multi-statement routine needs DELIMITER even for one-liners. A missing DELIMITER gives 1064 errors that look like findings but are not.
 - Document which container and version each run used. Two MariaDB containers exist, and the notes must say which one produced a result.
 
-## Next steps
-- Confirm the MariaDB version and container for the baseline and the variations (SELECT VERSION()).
-- If the variations ran on the newer server, run S2 and D1b on 11.8.9 once, so the report can say whether a gap exists in both.
-- Search Jira (Compatibility label) for named parameters and for argument truncation.
-- Add SPP-G1, G2, G3 to the README gap list; fill in branch/commit.
-- Move to the next test file.
+## Limits
+All runs on MariaDB 12.3.3. Part 4 uses a rebuilt include file. Oracle cells marked "documentation" were not run.
