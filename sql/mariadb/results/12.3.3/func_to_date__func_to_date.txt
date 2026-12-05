@@ -10,14 +10,14 @@ DROP TABLE IF EXISTS t, t1
 
 Query OK, 0 rows affected, 1 warning
 
-Note (Code 1051): Unknown table 'sql_practice.t,sql_practice.t1'
+Note (Code 1051): Unknown table 'run_all.t,run_all.t1'
 --------------
 DROP VIEW IF EXISTS v
 --------------
 
 Query OK, 0 rows affected, 1 warning
 
-Note (Code 4092): Unknown VIEW: 'sql_practice.v'
+Note (Code 4092): Unknown VIEW: 'run_all.v'
 --------------
 SET NAMES utf8mb4
 --------------

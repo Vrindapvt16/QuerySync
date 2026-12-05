@@ -10,14 +10,14 @@ DROP TABLE IF EXISTS t, t1
 
 Query OK, 0 rows affected, 1 warning
 
-Note (Code 1051): Unknown table 'sql_practice.t,sql_practice.t1'
+Note (Code 1051): Unknown table 'run_all.t,run_all.t1'
 --------------
 DROP VIEW IF EXISTS v
 --------------
 
 Query OK, 0 rows affected, 1 warning
 
-Note (Code 4092): Unknown VIEW: 'sql_practice.v'
+Note (Code 4092): Unknown VIEW: 'run_all.v'
 --------------
 SET NAMES utf8mb4
 --------------
@@ -58,53 +58,53 @@ select weekday(NOW())
 +----------------+
 1 row in set
 
-ERROR 1305 (42000) at line 26: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 27: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 28: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 29: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 32: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 33: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 34: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 35: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 38: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 39: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 40: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 41: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 42: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 45: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 46: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 47: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 48: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 49: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 50: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 26: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 27: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 28: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 29: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 32: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 33: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 34: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 35: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 38: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 39: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 40: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 41: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 42: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 45: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 46: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 47: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 48: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 49: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 50: FUNCTION run_all.TO_DATE does not exist
 ERROR 1064 (42000) at line 51: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '10(12)AM' ON CONVERSION ERROR, 'MI(HH12)AM')' at line 1
 ERROR 1064 (42000) at line 52: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '10(11)AM' ON CONVERSION ERROR, 'MI(HH12)AM')' at line 1
-ERROR 1305 (42000) at line 55: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 56: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 59: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 60: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 63: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 65: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 66: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 67: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 68: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 69: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 72: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 73: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 75: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 76: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 77: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 78: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 79: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 80: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 81: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 83: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 84: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 86: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 87: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 88: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 89: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 91: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 55: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 56: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 59: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 60: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 63: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 65: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 66: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 67: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 68: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 69: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 72: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 73: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 75: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 76: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 77: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 78: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 79: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 80: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 81: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 83: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 84: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 86: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 87: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 88: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 89: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 91: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT TO_DATE('2025/10/26', 'YYYY/MM/DD') as x
 --------------
@@ -300,8 +300,8 @@ SET timestamp = DEFAULT
 Query OK, 0 rows affected
 
 ERROR 1064 (42000) at line 94: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2000-01-01' ON CONVERSION ERROR, 'YYYY-MM-DD')))' at line 1
-ERROR 1146 (42S02) at line 95: Table 'sql_practice.t' doesn't exist
-ERROR 1051 (42S02) at line 96: Unknown table 'sql_practice.t'
+ERROR 1146 (42S02) at line 95: Table 'run_all.t' doesn't exist
+ERROR 1051 (42S02) at line 96: Unknown table 'run_all.t'
 --------------
 CREATE TABLE t (d DATETIME, vd VARCHAR(32) AS (TO_DATE(d DEFAULT '2000-01-01' ON CONVERSION ERROR, 'YYYY-MM-DD')))
 --------------
@@ -335,8 +335,8 @@ INSERT INTO t1 values (1,"2025-10-01", "YYYY-MM-DD"),
 Query OK, 3 rows affected
 Records: 3  Duplicates: 0  Warnings: 0
 
-ERROR 1305 (42000) at line 105: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 106: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 105: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 106: FUNCTION run_all.TO_DATE does not exist
 --------------
 select TO_DATE(date,format) from t1
 --------------
@@ -352,11 +352,11 @@ drop table t1
 Query OK, 0 rows affected
 
 ERROR 1064 (42000) at line 109: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2020-01-01' ON CONVERSION ERROR, 'YYYY-MM-DD') AS x FROM dual' at line 1
-ERROR 1146 (42S02) at line 110: Table 'sql_practice.v' doesn't exist
-ERROR 4092 (42S02) at line 111: Unknown VIEW: 'sql_practice.v'
-ERROR 1305 (42000) at line 113: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1146 (42S02) at line 114: Table 'sql_practice.v' doesn't exist
-ERROR 4092 (42S02) at line 115: Unknown VIEW: 'sql_practice.v'
+ERROR 1146 (42S02) at line 110: Table 'run_all.v' doesn't exist
+ERROR 4092 (42S02) at line 111: Unknown VIEW: 'run_all.v'
+ERROR 1305 (42000) at line 113: FUNCTION run_all.TO_DATE does not exist
+ERROR 1146 (42S02) at line 114: Table 'run_all.v' doesn't exist
+ERROR 4092 (42S02) at line 115: Unknown VIEW: 'run_all.v'
 --------------
 CREATE OR REPLACE VIEW v AS SELECT TO_DATE(NULL DEFAULT '2020-01-01' ON CONVERSION ERROR, 'YYYY-MM-DD') AS x FROM dual
 --------------
@@ -387,7 +387,7 @@ CREATE ALGORITHM=TEMPTABLE VIEW v AS select '2026-01-01' AS a
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 118: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 118: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT * FROM v WHERE TO_DATE('10','HH') = a
 --------------
@@ -398,55 +398,55 @@ DROP VIEW v
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 122: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 123: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 126: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 132: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 133: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 134: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 135: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 136: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 137: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 140: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 141: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 144: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 145: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 146: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 149: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 150: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 151: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 152: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 154: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 156: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 159: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 161: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 165: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 166: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 167: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 168: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 174: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 175: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 176: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 182: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 183: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 184: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 185: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 186: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 187: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 188: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 191: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 192: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 193: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 194: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 195: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 196: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 197: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 198: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 199: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 200: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 201: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 202: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 203: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 122: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 123: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 126: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 132: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 133: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 134: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 135: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 136: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 137: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 140: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 141: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 144: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 145: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 146: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 149: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 150: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 151: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 152: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 154: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 156: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 159: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 161: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 165: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 166: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 167: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 168: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 174: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 175: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 176: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 182: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 183: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 184: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 185: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 186: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 187: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 188: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 191: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 192: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 193: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 194: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 195: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 196: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 197: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 198: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 199: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 200: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 201: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 202: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 203: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT TO_DATE('26-10-1000 AD', 'DD-MM-YYYY AD') as x
 --------------
@@ -649,20 +649,20 @@ SELECT TO_DATE('00120031','DDD-YYYY') AS x
 
 --------------
 SELECT TO_DATE('200301','YYYY-DDD') AS x
--------ERROR 1305 (42000) at line 204: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 206: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 207: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 213: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 214: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 215: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 216: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 217: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 218: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 219: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 220: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 221: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 222: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 223: FUNCTION sql_practice.TO_DATE does not exist
+-------ERROR 1305 (42000) at line 204: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 206: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 207: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 213: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 214: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 215: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 216: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 217: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 218: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 219: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 220: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 221: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 222: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 223: FUNCTION run_all.TO_DATE does not exist
 -------
 
 --------------
@@ -723,29 +723,29 @@ SET timestamp=unix_timestamp("2025-01-31")
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 226: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 227: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 228: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 231: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 232: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 233: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 234: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 235: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 237: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 239: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 243: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 245: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 247: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 249: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 251: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 253: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 255: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 257: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 259: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 260: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 261: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 263: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 265: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 226: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 227: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 228: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 231: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 232: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 233: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 234: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 235: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 237: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 239: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 243: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 245: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 247: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 249: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 251: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 253: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 255: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 257: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 259: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 260: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 261: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 263: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 265: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT TO_DATE('January', 'MONTH') as x
 --------------
@@ -844,8 +844,8 @@ CREATE TABLE t (c GEOMETRYCOLLECTION)
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 269: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 271: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 269: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 271: FUNCTION run_all.TO_DATE does not exist
 ERROR 1064 (42000) at line 273: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'c ON CONVERSION ERROR, 'YYYY-MM-DD') from t' at line 1
 --------------
 SELECT TO_DATE(c,'YYYY-MM-DD') FROM t
@@ -872,19 +872,19 @@ ERROR 1064 (42000) at line 285: You have an error in your SQL syntax; check the 
 ERROR 1064 (42000) at line 286: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2025-14-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x' at line 1
 ERROR 1901 (HY000) at line 293: Function or expression '`to_date`()' cannot be used in the GENERATED ALWAYS AS clause of `c2`
 ERROR 1901 (HY000) at line 299: Function or expression '`to_date`()' cannot be used in the GENERATED ALWAYS AS clause of `c2`
-ERROR 1305 (42000) at line 308: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 309: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 310: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 312: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 313: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 314: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 315: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 316: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 317: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 318: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 319: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 320: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 321: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 308: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 309: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 310: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 312: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 313: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 314: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 315: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 316: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 317: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 318: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 319: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 320: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 321: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT TO_DATE(NULL DEFAULT '2024-01-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x
 --------------
@@ -983,8 +983,8 @@ INSERT INTO t1 VALUES ('2026-März-01')
 
 Query OK, 1 row affected
 
-ERROR 1305 (42000) at line 325: FUNCTION sql_practice.to_date does not exist
-ERROR 1305 (42000) at line 326: FUNCTION sql_practice.to_date does not exist
+ERROR 1305 (42000) at line 325: FUNCTION run_all.to_date does not exist
+ERROR 1305 (42000) at line 326: FUNCTION run_all.to_date does not exist
 --------------
 SELECT a, to_date(a, 'YYYY-MONTH-DD') AS d FROM t1
 --------------
@@ -999,7 +999,7 @@ SET @@lc_time_names='de_DE'
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 328: FUNCTION sql_practice.to_date does not exist
+ERROR 1305 (42000) at line 328: FUNCTION run_all.to_date does not exist
 --------------
 SELECT a, to_date(a, 'YYYY-MONTH-DD') AS d FROM t1
 --------------
@@ -1016,25 +1016,25 @@ DROP TABLE t1
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 335: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 336: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 337: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 335: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 336: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 337: FUNCTION run_all.TO_DATE does not exist
 ERROR 1064 (42000) at line 338: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2025-10-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x' at line 1
 ERROR 1064 (42000) at line 344: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2000-01-01' ON CONVERSION ERROR, ?)' at line 1
 ERROR 1243 (HY000) at line 346: Unknown prepared statement handler (stmt) given to EXECUTE
 ERROR 1243 (HY000) at line 347: Unknown prepared statement handler (stmt) given to EXECUTE
 ERROR 1243 (HY000) at line 348: Unknown prepared statement handler (stmt) given to DEALLOCATE PREPARE
-ERROR 1305 (42000) at line 353: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 354: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 356: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 357: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 358: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 359: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 360: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 361: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 362: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 364: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 365: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 353: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 354: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 356: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 357: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 358: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 359: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 360: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 361: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 362: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 364: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 365: FUNCTION run_all.TO_DATE does not exist
 --------------
 explain extended SELECT TO_DATE(' 2024-11-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN') AS x
 --------------
@@ -1117,38 +1117,38 @@ set @a='NLS_DATE_LANGUAGE = American'
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 368: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 374: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 375: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 376: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 378: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 379: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 380: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 381: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 382: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 383: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 384: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 385: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 386: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 387: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 388: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 389: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 390: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 391: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 392: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 393: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 394: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 395: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 396: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 397: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 398: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 399: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 400: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 401: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 402: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 403: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 404: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 405: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 368: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 374: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 375: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 376: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 378: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 379: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 380: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 381: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 382: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 383: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 384: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 385: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 386: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 387: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 388: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 389: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 390: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 391: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 392: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 393: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 394: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 395: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 396: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 397: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 398: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 399: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 400: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 401: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 402: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 403: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 404: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 405: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT TO_DATE('January 15, 1989, 11:00 A.M.', 'Month dd, YYYY, HH:MI A.M.', @a)
 --------------
@@ -1283,42 +1283,42 @@ SET sql_mode='ORACLE'
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 415: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 417: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 419: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 421: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 423: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 425: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 427: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 429: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 431: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 433: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 437: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 439: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 441: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 443: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 445: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 447: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 449: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 451: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 455: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 457: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 459: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 461: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 463: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 465: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 469: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 471: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 473: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 475: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 477: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 479: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 481: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 483: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 485: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 487: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 489: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 492: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 415: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 417: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 419: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 421: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 423: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 425: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 427: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 429: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 431: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 433: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 437: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 439: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 441: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 443: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 445: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 447: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 449: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 451: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 455: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 457: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 459: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 461: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 463: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 465: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 469: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 471: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 473: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 475: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 477: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 479: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 481: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 483: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 485: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 487: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 489: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 492: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT TO_DATE('2001 2001', 'YYYY YYYY') FROM DUAL
 --------------
@@ -1475,8 +1475,8 @@ SET SESSION lc_time_names='ar_DZ'
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 503: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 506: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 503: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 506: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT TO_DATE('Wednesday, June 2, 2014', 'Day, Month DD, YYYY')
 --------------
@@ -1497,11 +1497,11 @@ SET timestamp=UNIX_TIMESTAMP('2001-01-01 10:00:00')
 
 Query OK, 0 rows affected
 
-ERROR 1305 (42000) at line 515: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 516: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 517: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 518: FUNCTION sql_practice.TO_DATE does not exist
-ERROR 1305 (42000) at line 521: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 515: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 516: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 517: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 518: FUNCTION run_all.TO_DATE does not exist
+ERROR 1305 (42000) at line 521: FUNCTION run_all.TO_DATE does not exist
 --------------
 SELECT TO_DATE('2002 - AD', 'YYYY AD') AS t
 --------------

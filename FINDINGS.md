@@ -5,6 +5,8 @@ Oracle AI Database 26ai Free 23.26.3, plus variations of our own. MariaDB 11.8.9
 type_number, type_varchar2, type_date and variables; 12.3.3 for func_to_date, sp-anonymous
 and sp-param (TO_DATE does not exist before 12.3); packages on 11.8.9. Newer builds were not retested.
 
+Running every topic on both versions with `sql/mariadb/run_all.sh` (saved output in `sql/mariadb/results/`) gives the same error count for every file on 11.8.9 and 12.3.3, except func_to_date: 264 against 57 errors in the baseline and 4 against 1 in the variations, because `TO_DATE` only exists from 12.3.
+
 **How to read:** *Confirmed* = seen in a run. *Per documentation* / *not tested* = not run.
 **silent** = no error is raised (at most a warning). *Known* = a MariaDB ticket or mailing-list
 thread exists. Jira checks were quick keyword searches, so "no ticket found" is not proof that

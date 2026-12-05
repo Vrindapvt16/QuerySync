@@ -2,9 +2,8 @@
 DROP DATABASE IF EXISTS sp_param_test
 --------------
 
-Query OK, 0 rows affected, 1 warning
+Query OK, 0 rows affected
 
-Note (Code 1008): Can't drop database 'sp_param_test'; database doesn't exist
 --------------
 CREATE DATABASE sp_param_test CHARACTER SET latin1 COLLATE latin1_swedish_ci
 --------------

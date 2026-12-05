@@ -10,7 +10,7 @@ DROP TABLE IF EXISTS t1
 
 Query OK, 0 rows affected, 1 warning
 
-Note (Code 1051): Unknown table 'sql_practice.t1'
+Note (Code 1051): Unknown table 'run_all.t1'
 --------------
 CREATE TABLE t1 (a VARCHAR2(10))
 --------------
@@ -70,14 +70,14 @@ DROP TABLE t1
 Query OK, 0 rows affected
 
 ERROR 1064 (42000) at line 19: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'CHAR))' at line 1
-ERROR 1146 (42S02) at line 20: Table 'sql_practice.t1' doesn't exist
-ERROR 1051 (42S02) at line 21: Unknown table 'sql_practice.t1'
+ERROR 1146 (42S02) at line 20: Table 'run_all.t1' doesn't exist
+ERROR 1051 (42S02) at line 21: Unknown table 'run_all.t1'
 ERROR 1064 (42000) at line 23: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'BYTE))' at line 1
-ERROR 1146 (42S02) at line 24: Table 'sql_practice.t1' doesn't exist
-ERROR 1051 (42S02) at line 25: Unknown table 'sql_practice.t1'
+ERROR 1146 (42S02) at line 24: Table 'run_all.t1' doesn't exist
+ERROR 1051 (42S02) at line 25: Unknown table 'run_all.t1'
 ERROR 4161 (HY000) at line 28: Unknown data type: 'NVARCHAR2'
-ERROR 1146 (42S02) at line 29: Table 'sql_practice.t1' doesn't exist
-ERROR 1051 (42S02) at line 30: Unknown table 'sql_practice.t1'
+ERROR 1146 (42S02) at line 29: Table 'run_all.t1' doesn't exist
+ERROR 1051 (42S02) at line 30: Unknown table 'run_all.t1'
 --------------
 CREATE TABLE t1 (a VARCHAR2(10 CHAR))
 --------------

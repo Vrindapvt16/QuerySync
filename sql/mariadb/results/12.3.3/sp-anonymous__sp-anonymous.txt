@@ -4,7 +4,7 @@ DROP TABLE IF EXISTS t1
 
 Query OK, 0 rows affected, 1 warning
 
-Note (Code 1051): Unknown table 'sql_practice.t1'
+Note (Code 1051): Unknown table 'run_all.t1'
 --------------
 SET sql_mode=ORACLE
 --------------

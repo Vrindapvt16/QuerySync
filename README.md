@@ -150,7 +150,7 @@ docker exec mariadb-oracle-mode    sh /scripts/run_all.sh
 docker exec mariadb-oracle-mode-12 sh /scripts/run_all.sh
 ```
 
-The output goes to `sql/mariadb/results/<version>/`: one file per script (`<topic>__<file>.txt`, every statement followed by its result, errors and warnings) and a `summary.txt` with the number of errors per file. Many errors are expected, because the tests check what MariaDB rejects; each topic's `notes.md` says which. Comparing the two `summary.txt` files shows what changed between 11.8 and 12.3 (for example `func_to_date`, which only works from 12.3). The results of our own run are committed, so you can compare yours with them.
+The output goes to `sql/mariadb/results/<version>/`: one file per script (`<topic>__<file>.txt`, every statement followed by its result, errors and warnings) and a `summary.txt`. For each file it shows the number of errors, the number our own run gave on the same version (`expected`, from `sql/mariadb/results/expected_errors.txt`) and `same` or `DIFFERENT`. The last line counts the differences: **0 means your run reproduces ours.** Many errors are expected, because the tests check what MariaDB rejects; each topic's `notes.md` says which. Every run starts in an empty database, so running it twice gives the same result. On a MariaDB version we did not run, the expected column shows `-`. Comparing the two `summary.txt` files shows what changed between 11.8 and 12.3 (for example `func_to_date`, which only works from 12.3). The results of our own run are committed, so you can compare yours with them.
 
 ## 4. Run the HR migration
 

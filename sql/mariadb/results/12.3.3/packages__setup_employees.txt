@@ -2,16 +2,14 @@
 DROP TABLE IF EXISTS employees
 --------------
 
-Query OK, 0 rows affected, 1 warning
+Query OK, 0 rows affected
 
-Note (Code 1051): Unknown table 'sql_practice.employees'
 --------------
 DROP SEQUENCE IF EXISTS emp_seq
 --------------
 
-Query OK, 0 rows affected, 1 warning
+Query OK, 0 rows affected
 
-Note (Code 4091): Unknown SEQUENCE: 'sql_practice.emp_seq'
 --------------
 CREATE TABLE employees (
     emp_id  NUMBER PRIMARY KEY,
