@@ -223,10 +223,15 @@ Errors: 2 in step 1, 3 in step 2 (a missing word), 0 afterwards.
 
 ---
 
-## Still to do
+## Open questions
 
-- Done 2026-12-05: blocked-update test (findings 18, 19), `UPDATE OF` test in MariaDB, `SECURE_EMPLOYEES` status in Oracle. Not done: the `UPDATE OF` test in Oracle.
-- Compare the same tests in Oracle and MariaDB side by side.
-- Check that the three logs in `logs/final` are empty (`prereq_create`, `prereq_populate`, and the code log).
-- Optional: convert the 42 comments, find the cause of finding 7.
-- Open: one warning appeared on the seven `CREATE TABLE` statements in an early clean run and could not be reproduced.
+Not answered yet. Everything above is the evidence; these are the gaps.
+
+1. Does Oracle's `AFTER UPDATE OF job_id, department_id` also ignore a `phone_number` change? Shown on MariaDB only (finding 20).
+2. Why did the self-referencing foreign key without a column name fail in the script but work at the prompt (finding 7)?
+3. If a later statement in an insert block fails, are the block's earlier rows undone (finding 13)?
+4. Can the 42 deleted comments be kept as `COMMENT` clauses in `CREATE TABLE` (finding 5)? Not tested.
+5. Does granting only `SELECT` on `emp_details_view` keep the intent of `WITH READ ONLY` (finding 4)? Not tested.
+6. Where did the one warning on the seven `CREATE TABLE` statements in an early clean run come from? It could not be reproduced.
+
+Answered on 2026-12-05: the blocked update and `RAISE_APPLICATION_ERROR` (findings 18 and 19), the `UPDATE OF` column list on MariaDB (finding 20), the `SECURE_EMPLOYEES` status in Oracle (finding 18), and a clean reload of all three scripts with 0 errors and matching row counts.

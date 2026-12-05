@@ -21,7 +21,9 @@ Some common Oracle syntax is rejected outright: `NUMBER(5,-2)`, `NUMBER(*,2)`, `
 
 **Our most useful lesson: a script that loads with 0 errors can still be wrong,** because MariaDB only checks stored code when it runs, not when it is created. Always run what you migrated.
 
-The HR schema now loads with 0 errors and every row count matches Oracle, but only after changes in every file. Full results: [FINDINGS.md](FINDINGS.md) (one table per topic) and [corpus/hr_migration_findings.md](corpus/hr_migration_findings.md) (HR migration).
+The HR schema now loads with 0 errors and every row count matches Oracle, but only after changes in every file. Migrating your own Oracle scripts? Start with the [migration checklist](MIGRATION_CHECKLIST.md): every change the HR schema needed, as a table of Oracle construct, what MariaDB does, and the fix.
+
+Full results: [FINDINGS.md](FINDINGS.md) (one table per topic) and [corpus/hr_migration_findings.md](corpus/hr_migration_findings.md) (HR migration diary with the evidence).
 
 **How to read the results:** *Confirmed* = seen in a run. *Not tested* = documentation or reasoning only. **silent** = no error (at most a warning). Jira checks were quick keyword searches, so we write "no ticket found", never "not reported".
 
@@ -30,6 +32,38 @@ The HR schema now loads with 0 errors and every row count matches Oracle, but on
 - **Real code, not toy examples.** Oracle's HR sample schema (7 tables, 107 employees, sequences, a view, triggers and procedures) is public, well known, and uses the everyday PL/SQL a real application has. The Oracle original stays untouched; every change is made in a copy and explained in the migration diary.
 - **The tests MariaDB's developers wrote.** The `compat/oracle` suite shows what MariaDB intends Oracle mode to do. Re-running it, then pushing at the edges with our own variations and checking each case on a real Oracle database, shows where the intent and Oracle's actual behaviour part ways.
 - **Why MariaDB:** `sql_mode=ORACLE` is built into the server, so Oracle code can move one procedure at a time onto a database that also runs everything else, with no translation layer in between. Our results show which parts move unchanged and which need a fix first.
+
+## The HR schema
+
+Oracle's HR sample (version 21) models a small company: where its offices are, which departments and jobs it has, and who works where.
+
+| Table | Rows | Holds | Points to |
+|---|---|---|---|
+| `regions` | 5 | world regions | |
+| `countries` | 25 | countries | `regions` |
+| `locations` | 23 | office addresses | `countries` |
+| `departments` | 27 | departments and their manager | `locations`, `employees` (manager) |
+| `jobs` | 19 | job titles and salary ranges | |
+| `employees` | 107 | staff | `departments`, `jobs`, `employees` (manager) |
+| `job_history` | 10 | earlier jobs of an employee | `employees`, `jobs`, `departments` |
+
+```text
+regions <- countries <- locations <- departments <-> employees -> jobs
+                                                     employees -> employees   (manager)
+job_history -> employees, jobs, departments
+```
+
+Besides the tables there are 3 sequences (`locations_seq`, `departments_seq`, `employees_seq`), a view that joins all six main tables (`emp_details_view`), two procedures (`secure_dml`, `add_job_history`) and a trigger that writes a `job_history` row when an employee changes job or department.
+
+**Why it is a good test:** it has the parts that make a real migration hard: a circular foreign key (`departments.manager_id` and `employees.department_id` point at each other), a self-reference (`employees.manager_id`), a composite primary key with a `CHECK (end_date > start_date)`, data loaded in PL/SQL blocks, and stored code.
+
+**Our design choices in the port:**
+- The Oracle original is never edited. Every change is made in `sql/mariadb/human_resources_migrated/`, one at a time, and recorded in the [diary](corpus/hr_migration_findings.md).
+- Keep Oracle's behaviour, not just its syntax. Example: Oracle ships the office-hours trigger disabled, so the MariaDB port does not create it.
+- Change types only where the meaning would change: plain `NUMBER` keys became `NUMBER(10)`, because MariaDB would store them as floating point.
+- Runs on MariaDB 11.8, so dates are loaded with `STR_TO_DATE` (`TO_DATE` only exists from 12.3). The circular foreign key is handled with `foreign_key_checks` during the load, followed by a check query.
+
+The [migration checklist](MIGRATION_CHECKLIST.md) lists every change.
 
 ## What you need
 
@@ -125,6 +159,7 @@ On Windows, `run.bat` runs the same three scripts and saves the errors to `logs/
 
 ```text
 FINDINGS.md                         results, one section per topic (start here)
+MIGRATION_CHECKLIST.md              every change the HR port needed: Oracle construct, MariaDB result, fix
 sql/mariadb/t/<topic>/              topic tests: <topic>.sql, variations.sql, notes.md
 sql/mariadb/human_resources_migrated/   HR schema, ported to MariaDB
 sql/oracle/human_resources/         HR schema, Oracle original (Oracle's license)
