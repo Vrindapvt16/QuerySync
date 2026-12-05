@@ -1,0 +1,636 @@
+--------------
+DROP DATABASE IF EXISTS sp_param_var
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1008): Can't drop database 'sp_param_var'; database doesn't exist
+--------------
+CREATE DATABASE sp_param_var
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE ps1(p IN VARCHAR2 DEFAULT 'x', q IN NUMBER := 5) AS
+BEGIN
+  SELECT p, q;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL ps1()
+--------------
+
++------+------+
+| p    | q    |
++------+------+
+| x    |    5 |
++------+------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+CALL ps1('abc')
+--------------
+
++------+------+
+| p    | q    |
++------+------+
+| abc  |    5 |
++------+------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+CALL ps1('abc', 7)
+--------------
+
++------+------+
+| p    | q    |
++------+------+
+| abc  |    7 |
++------+------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE IF EXISTS ps1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE ps2(pa IN VARCHAR2, pb IN VARCHAR2) AS
+BEGIN
+  SELECT pa, pb;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE FUNCTION fn2(pa IN VARCHAR2, pb IN VARCHAR2) RETURN VARCHAR2 AS
+BEGIN
+  RETURN pa || pb;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1054 (42S22) at line 52: Unknown column 'pb' in 'CALL'
+--------------
+CALL ps2(pb => 'b', pa => 'a')
+--------------
+
+--------------
+CALL ps2('a', 'b')
+--------------
+
++------+------+
+| pa   | pb   |
++------+------+
+| a    | b    |
++------+------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1327 (42000) at line 55: Undeclared variable: pb
+--------------
+BEGIN
+  ps2(pb => 'b', pa => 'a');
+END;
+--------------
+
+--------------
+SELECT fn2('a', 'b')
+--------------
+
++---------------+
+| fn2('a', 'b') |
++---------------+
+| ab            |
++---------------+
+1 row in set
+
+ERROR 1064 (42000) at line 61: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '=> 'b', pa => 'a')' at line 1
+--------------
+SELECT fn2(pb => 'b', pa => 'a')
+--------------
+
+--------------
+DROP PROCEDURE IF EXISTS ps2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION IF EXISTS fn2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE FUNCTION fo(a IN NUMBER, b OUT NUMBER) RETURN NUMBER AS
+BEGIN
+  b := a * 2;
+  RETURN a + 1;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DECLARE
+  r NUMBER;
+  o NUMBER;
+BEGIN
+  r := fo(1, o);
+  SELECT r, o;
+END;
+--------------
+
++------+------+
+| r    | o    |
++------+------+
+|    2 |    2 |
++------+------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION IF EXISTS fo
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE FUNCTION fd1(p CHAR) RETURN CHAR AS BEGIN RETURN p; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT LENGTH(fd1(REPEAT('a',2001)))
+--------------
+
++-------------------------------+
+| LENGTH(fd1(REPEAT('a',2001))) |
++-------------------------------+
+|                          2000 |
++-------------------------------+
+1 row in set, 1 warning
+
+Warning (Code 1265): Data truncated for column 'fd1(REPEAT('a',2001))' at row 0
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+------------------------------------------------------------+
+| Level   | Code | Message                                                    |
++---------+------+------------------------------------------------------------+
+| Warning | 1265 | Data truncated for column 'fd1(REPEAT('a',2001))' at row 0 |
++---------+------+------------------------------------------------------------+
+1 row in set
+
+--------------
+SET sql_mode='ORACLE,STRICT_TRANS_TABLES'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT LENGTH(fd1(REPEAT('a',2001)))
+--------------
+
++-------------------------------+
+| LENGTH(fd1(REPEAT('a',2001))) |
++-------------------------------+
+|                          2000 |
++-------------------------------+
+1 row in set, 1 warning
+
+Warning (Code 1265): Data truncated for column 'fd1(REPEAT('a',2001))' at row 0
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+------------------------------------------------------------+
+| Level   | Code | Message                                                    |
++---------+------+------------------------------------------------------------+
+| Warning | 1265 | Data truncated for column 'fd1(REPEAT('a',2001))' at row 0 |
++---------+------+------------------------------------------------------------+
+1 row in set
+
+--------------
+DECLARE
+  s VARCHAR(3000);
+  r VARCHAR(3000);
+BEGIN
+  s := RPAD('a', 2001, 'a');
+  r := fd1(s);
+  SELECT LENGTH(r);
+END;
+--------------
+
++-----------+
+| LENGTH(r) |
++-----------+
+|      2000 |
++-----------+
+1 row in set
+
+Query OK, 0 rows affected, 1 warning
+
+Warning (Code 1265): Data truncated for column 'fd1' at row 0
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+------------------------------------------+
+| Level   | Code | Message                                  |
++---------+------+------------------------------------------+
+| Warning | 1265 | Data truncated for column 'fd1' at row 0 |
++---------+------+------------------------------------------+
+1 row in set
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION IF EXISTS fd1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE FUNCTION fd2(p VARCHAR) RETURN VARCHAR AS BEGIN RETURN p; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT LENGTH(fd2(REPEAT('a',4001)))
+--------------
+
++-------------------------------+
+| LENGTH(fd2(REPEAT('a',4001))) |
++-------------------------------+
+|                          4000 |
++-------------------------------+
+1 row in set, 1 warning
+
+Warning (Code 1265): Data truncated for column 'fd2(REPEAT('a',4001))' at row 0
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+------------------------------------------------------------+
+| Level   | Code | Message                                                    |
++---------+------+------------------------------------------------------------+
+| Warning | 1265 | Data truncated for column 'fd2(REPEAT('a',4001))' at row 0 |
++---------+------+------------------------------------------------------------+
+1 row in set
+
+--------------
+SET sql_mode='ORACLE,STRICT_TRANS_TABLES'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT LENGTH(fd2(REPEAT('a',4001)))
+--------------
+
++-------------------------------+
+| LENGTH(fd2(REPEAT('a',4001))) |
++-------------------------------+
+|                          4000 |
++-------------------------------+
+1 row in set, 1 warning
+
+Warning (Code 1265): Data truncated for column 'fd2(REPEAT('a',4001))' at row 0
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+------------------------------------------------------------+
+| Level   | Code | Message                                                    |
++---------+------+------------------------------------------------------------+
+| Warning | 1265 | Data truncated for column 'fd2(REPEAT('a',4001))' at row 0 |
++---------+------+------------------------------------------------------------+
+1 row in set
+
+--------------
+DECLARE
+  s VARCHAR(5000);
+  r VARCHAR(5000);
+BEGIN
+  s := RPAD('a', 4001, 'a');
+  r := fd2(s);
+  SELECT LENGTH(r);
+END;
+--------------
+
++-----------+
+| LENGTH(r) |
++-----------+
+|      4000 |
++-----------+
+1 row in set
+
+Query OK, 0 rows affected, 1 warning
+
+Warning (Code 1265): Data truncated for column 'fd2' at row 0
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+------------------------------------------+
+| Level   | Code | Message                                  |
++---------+------+------------------------------------------+
+| Warning | 1265 | Data truncated for column 'fd2' at row 0 |
++---------+------+------------------------------------------+
+1 row in set
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION IF EXISTS fd2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE po(x OUT NUMBER) AS
+BEGIN
+  SELECT x;
+  x := 1;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DECLARE
+  v NUMBER := 5;
+BEGIN
+  po(v);
+  SELECT v;
+END;
+--------------
+
++------+
+| x    |
++------+
+| NULL |
++------+
+1 row in set
+
++------+
+| v    |
++------+
+|    1 |
++------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE IF EXISTS po
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE pe(x OUT NUMBER) AS
+BEGIN
+  x := 1;
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'boom';
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE pe2(x OUT NOCOPY NUMBER) AS
+BEGIN
+  x := 1;
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'boom';
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DECLARE
+  v NUMBER := 0;
+BEGIN
+  BEGIN
+    pe(v);
+  EXCEPTION
+    WHEN OTHERS THEN NULL;
+  END;
+  SELECT v;
+END;
+--------------
+
++------+
+| v    |
++------+
+|    0 |
++------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DECLARE
+  v NUMBER := 0;
+BEGIN
+  BEGIN
+    pe2(v);
+  EXCEPTION
+    WHEN OTHERS THEN NULL;
+  END;
+  SELECT v;
+END;
+--------------
+
++------+
+| v    |
++------+
+|    0 |
++------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE IF EXISTS pe
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE IF EXISTS pe2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE pp1(p IN VARCHAR2(10)) AS BEGIN NULL; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE IF EXISTS pp1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE pp2(p INOUT NUMBER) AS BEGIN NULL; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE IF EXISTS pp2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE pp3(p IN NOCOPY NUMBER) AS BEGIN NULL; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE IF EXISTS pp3
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE pc1(o OUT NOCOPY NUMBER) AS
+BEGIN
+  o := 42;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DECLARE
+  v NUMBER;
+BEGIN
+  pc1(v);
+  SELECT v;
+END;
+--------------
+
++------+
+| v    |
++------+
+|   42 |
++------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE IF EXISTS pc1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP DATABASE IF EXISTS sp_param_var
+--------------
+
+Query OK, 0 rows affected
+
+Bye

@@ -1,0 +1,107 @@
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP TABLE IF EXISTS t1
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1051): Unknown table 'sql_practice.t1'
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT NOT NULL PRIMARY KEY)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DELETE FROM t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+COMMIT
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1062 (23000) at line 14: Duplicate entry '20' for key 'PRIMARY'
+--------------
+BEGIN
+  INSERT INTO t1 VALUES (20);
+  INSERT INTO t1 VALUES (20);
+END;
+--------------
+
+Error (Code 1062): Duplicate entry '20' for key 'PRIMARY'
+Note (Code 4094): At line 3 in anonymous block
+--------------
+SELECT * FROM t1
+--------------
+
++----+
+| a  |
++----+
+| 10 |
+| 20 |
++----+
+2 rows in set
+
+--------------
+DELETE FROM t1
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+COMMIT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+BEGIN
+  INSERT INTO t1 VALUES (20);
+  INSERT INTO t1 VALUES (20);
+EXCEPTION
+  WHEN OTHERS THEN NULL;
+END;
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SELECT * FROM t1
+--------------
+
++----+
+| a  |
++----+
+| 10 |
+| 20 |
++----+
+2 rows in set
+
+Bye

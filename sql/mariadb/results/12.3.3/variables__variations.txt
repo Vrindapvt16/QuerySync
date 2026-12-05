@@ -1,0 +1,474 @@
+--------------
+SET sql_mode=oracle
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT '--- Test 1: 0.1 + 0.2 = 0.3 ---' AS test
+--------------
+
++---------------------------------+
+| test                            |
++---------------------------------+
+| --- Test 1: 0.1 + 0.2 = 0.3 --- |
++---------------------------------+
+1 row in set
+
+--------------
+DECLARE
+  x NUMBER := 0.1;
+  y NUMBER := 0.2;
+BEGIN
+  IF x + y = 0.3 THEN
+    SELECT 'equal';
+  ELSE
+    SELECT 'not equal';
+  END IF;
+END;
+--------------
+
++-----------+
+| not equal |
++-----------+
+| not equal |
++-----------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+SELECT '--- Test 2: system variable assignment ---' AS test
+--------------
+
++--------------------------------------------+
+| test                                       |
++--------------------------------------------+
+| --- Test 2: system variable assignment --- |
++--------------------------------------------+
+1 row in set
+
+--------------
+max_sort_length := 1030
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT @@max_sort_length
+--------------
+
++-------------------+
+| @@max_sort_length |
++-------------------+
+|              1030 |
++-------------------+
+1 row in set
+
+--------------
+max_sort_length := DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT @@max_sort_length
+--------------
+
++-------------------+
+| @@max_sort_length |
++-------------------+
+|              1024 |
++-------------------+
+1 row in set
+
+--------------
+SELECT '--- Test 3: date subtraction ---' AS test
+--------------
+
++----------------------------------+
+| test                             |
++----------------------------------+
+| --- Test 3: date subtraction --- |
++----------------------------------+
+1 row in set
+
+--------------
+SELECT DATE '2026-12-01' - DATE '2026-11-20' AS date_minus_date FROM dual
+--------------
+
++-----------------+
+| date_minus_date |
++-----------------+
+|              81 |
++-----------------+
+1 row in set
+
+--------------
+SELECT DATEDIFF('2026-12-01', '2026-11-20') AS datediff_days
+--------------
+
++---------------+
+| datediff_days |
++---------------+
+|            11 |
++---------------+
+1 row in set
+
+--------------
+SELECT '--- Test 4: empty string is NULL? ---' AS test
+--------------
+
++---------------------------------------+
+| test                                  |
++---------------------------------------+
+| --- Test 4: empty string is NULL? --- |
++---------------------------------------+
+1 row in set
+
+--------------
+SELECT CASE WHEN '' IS NULL THEN 'null' ELSE 'not null' END AS empty_string FROM dual
+--------------
+
++--------------+
+| empty_string |
++--------------+
+| not null     |
++--------------+
+1 row in set
+
+--------------
+DROP TABLE IF EXISTS emp2
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1051): Unknown table 'sql_practice.emp2'
+--------------
+CREATE TABLE emp2 (id INT, salary INT)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO emp2 VALUES (1, 100), (2, 200)
+--------------
+
+Query OK, 2 rows affected
+Records: 2  Duplicates: 0  Warnings: 0
+
+--------------
+CREATE OR REPLACE PROCEDURE t5 AS
+  salary INT := 999;
+  v INT;
+BEGIN
+  SELECT COUNT(*) INTO v FROM emp2 WHERE salary = 999;
+  SELECT v AS rows_matching;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE t6 AS
+  s VARCHAR2(3);
+BEGIN
+  s := 'abcdef';
+  SELECT s AS value, LENGTH(s) AS len;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE t7(a IN INT) AS
+BEGIN
+  a := a + 1;
+  SELECT a AS a_after;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 4161 (HY000) at line 103: Unknown data type: 'PLS_INTEGER'
+--------------
+CREATE OR REPLACE PROCEDURE t8 AS
+  x PLS_INTEGER := 2147483647;
+BEGIN
+  x := x + 1;
+  SELECT x AS x_after;
+END;
+--------------
+
+--------------
+CREATE OR REPLACE PROCEDURE t9 AS
+  i INT := 100;
+BEGIN
+  FOR i IN 1..2 LOOP
+    SELECT i AS loop_i;
+  END LOOP;
+  SELECT i AS outer_i;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE t10 AS
+  v VARCHAR2(10);
+  r VARCHAR2(20);
+BEGIN
+  r := 'a' || v || 'b';
+  SELECT r AS result, r IS NULL AS result_is_null;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT '--- Test 5: variable vs column name ---' AS test
+--------------
+
++-----------------------------------------+
+| test                                    |
++-----------------------------------------+
+| --- Test 5: variable vs column name --- |
++-----------------------------------------+
+1 row in set
+
+--------------
+CALL t5()
+--------------
+
++---------------+
+| rows_matching |
++---------------+
+|             2 |
++---------------+
+1 row in set
+
+Query OK, 1 row affected
+
+--------------
+SELECT '--- Test 6: VARCHAR2(3) overflow ---' AS test
+--------------
+
++--------------------------------------+
+| test                                 |
++--------------------------------------+
+| --- Test 6: VARCHAR2(3) overflow --- |
++--------------------------------------+
+1 row in set
+
+--------------
+CALL t6()
+--------------
+
++-------+------+
+| value | len  |
++-------+------+
+| abc   |    3 |
++-------+------+
+1 row in set
+
+Query OK, 0 rows affected, 1 warning
+
+Warning (Code 1265): Data truncated for column 's' at row 0
+--------------
+SELECT '--- Test 7: assign to IN parameter ---' AS test
+--------------
+
++----------------------------------------+
+| test                                   |
++----------------------------------------+
+| --- Test 7: assign to IN parameter --- |
++----------------------------------------+
+1 row in set
+
+--------------
+CALL t7(1)
+--------------
+
++---------+
+| a_after |
++---------+
+|       2 |
++---------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+SELECT '--- Test 8: PLS_INTEGER overflow ---' AS test
+--------------
+
++--------------------------------------+
+| test                                 |
++--------------------------------------+
+| --- Test 8: PLS_INTEGER overflow --- |
++--------------------------------------+
+1 row in set
+
+ERROR 1305 (42000) at line 148: PROCEDURE sql_practice.t8 does not exist
+--------------
+CALL t8()
+--------------
+
+--------------
+SELECT '--- Test 9: FOR loop variable shadowing ---' AS test
+--------------
+
++---------------------------------------------+
+| test                                        |
++---------------------------------------------+
+| --- Test 9: FOR loop variable shadowing --- |
++---------------------------------------------+
+1 row in set
+
+--------------
+CALL t9()
+--------------
+
++--------+
+| loop_i |
++--------+
+|      1 |
++--------+
+1 row in set
+
++--------+
+| loop_i |
++--------+
+|      2 |
++--------+
+1 row in set
+
++---------+
+| outer_i |
++---------+
+|     100 |
++---------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+SELECT '--- Test 10: NULL in concatenation ---' AS test
+--------------
+
++----------------------------------------+
+| test                                   |
++----------------------------------------+
+| --- Test 10: NULL in concatenation --- |
++----------------------------------------+
+1 row in set
+
+--------------
+CALL t10()
+--------------
+
++--------+----------------+
+| result | result_is_null |
++--------+----------------+
+| ab     |              0 |
++--------+----------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+SELECT '--- Test 11: table name case ---' AS test
+--------------
+
++----------------------------------+
+| test                             |
++----------------------------------+
+| --- Test 11: table name case --- |
++----------------------------------+
+1 row in set
+
+--------------
+DROP TABLE IF EXISTS emp
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1051): Unknown table 'sql_practice.emp'
+--------------
+CREATE TABLE emp (id NUMBER)
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1146 (42S02) at line 166: Table 'sql_practice.EMP' doesn't exist
+--------------
+SELECT * FROM EMP
+--------------
+
+--------------
+CREATE OR REPLACE PROCEDURE t12 AS
+  x INT := 1;
+BEGIN
+  DECLARE
+    x INT := 2;
+  BEGIN
+    SELECT x AS inner_x;
+    SELECT t12.x AS outer_x;
+  END;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 4161 (HY000) at line 189: Unknown data type: 'CONSTANT'
+--------------
+CREATE OR REPLACE PROCEDURE t13 AS
+  c CONSTANT INT := 5;
+BEGIN
+  c := 6;
+  SELECT c AS c_after;
+END;
+--------------
+
+--------------
+SELECT '--- Test 12: label/procedure qualified variable ---' AS test
+--------------
+
++-----------------------------------------------------+
+| test                                                |
++-----------------------------------------------------+
+| --- Test 12: label/procedure qualified variable --- |
++-----------------------------------------------------+
+1 row in set
+
+--------------
+CALL t12()
+--------------
+
++---------+
+| inner_x |
++---------+
+|       2 |
++---------+
+1 row in set
+
+ERROR 1109 (42S02) at line 200: Unknown table 't12' in SELECT
+Error (Code 1109): Unknown table 't12' in SELECT
+Note (Code 4094): At line 9 in sql_practice.t12
+--------------
+SELECT '--- Test 13: CONSTANT ---' AS test
+--------------
+
++---------------------------+
+| test                      |
++---------------------------+
+| --- Test 13: CONSTANT --- |
++---------------------------+
+1 row in set
+
+ERROR 1305 (42000) at line 203: PROCEDURE sql_practice.t13 does not exist
+--------------
+CALL t13()
+--------------
+
+Bye

@@ -1,0 +1,82 @@
+--------------
+SET sql_mode=oracle
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+max_sort_length:=1030
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT @@max_sort_length
+--------------
+
++-------------------+
+| @@max_sort_length |
++-------------------+
+|              1030 |
++-------------------+
+1 row in set
+
+--------------
+max_sort_length:=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p1
+AS
+BEGIN
+  max_sort_length:=1030;
+  DECLARE
+    max_sort_length INT DEFAULT 1031;
+  BEGIN
+    SELECT @@max_sort_length, max_sort_length;
+    max_sort_length:=1032;
+    SELECT @@max_sort_length, max_sort_length;
+  END;
+  SELECT @@max_sort_length;
+  max_sort_length:= DEFAULT;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p1()
+--------------
+
++-------------------+-----------------+
+| @@max_sort_length | max_sort_length |
++-------------------+-----------------+
+|              1030 |            1031 |
++-------------------+-----------------+
+1 row in set
+
++-------------------+-----------------+
+| @@max_sort_length | max_sort_length |
++-------------------+-----------------+
+|              1030 |            1032 |
++-------------------+-----------------+
+1 row in set
+
++-------------------+
+| @@max_sort_length |
++-------------------+
+|              1030 |
++-------------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE p1
+--------------
+
+Query OK, 0 rows affected
+
+Bye

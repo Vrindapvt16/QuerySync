@@ -1,0 +1,142 @@
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP TABLE IF EXISTS t1
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1051): Unknown table 'sql_practice.t1'
+--------------
+CREATE TABLE t1 (a VARCHAR2(10))
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES ('')
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SELECT a IS NULL AS is_null, LENGTH(a) AS len FROM t1
+--------------
+
++---------+------+
+| is_null | len  |
++---------+------+
+|       0 |    0 |
++---------+------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a VARCHAR2(10))
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES ('äöüäöüäöüä')
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SELECT CHAR_LENGTH(a) AS chars, OCTET_LENGTH(a) AS bytes FROM t1
+--------------
+
++-------+-------+
+| chars | bytes |
++-------+-------+
+|    10 |    20 |
++-------+-------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1064 (42000) at line 19: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'CHAR))' at line 1
+ERROR 1146 (42S02) at line 20: Table 'sql_practice.t1' doesn't exist
+ERROR 1051 (42S02) at line 21: Unknown table 'sql_practice.t1'
+ERROR 1064 (42000) at line 23: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'BYTE))' at line 1
+ERROR 1146 (42S02) at line 24: Table 'sql_practice.t1' doesn't exist
+ERROR 1051 (42S02) at line 25: Unknown table 'sql_practice.t1'
+ERROR 4161 (HY000) at line 28: Unknown data type: 'NVARCHAR2'
+ERROR 1146 (42S02) at line 29: Table 'sql_practice.t1' doesn't exist
+ERROR 1051 (42S02) at line 30: Unknown table 'sql_practice.t1'
+--------------
+CREATE TABLE t1 (a VARCHAR2(10 CHAR))
+--------------
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
+--------------
+DROP TABLE t1
+--------------
+
+--------------
+CREATE TABLE t1 (a VARCHAR2(10 BYTE))
+--------------
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
+--------------
+DROP TABLE t1
+--------------
+
+--------------
+CREATE TABLE t1 (a NVARCHAR2(10))
+--------------
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
+--------------
+DROP TABLE t1
+--------------
+
+--------------
+CREATE TABLE t1 (a VARCHAR2(5000))
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------+
+| Table | Create Table                                           |
++-------+--------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varchar(5000) DEFAULT NULL
+) |
++-------+--------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+Bye

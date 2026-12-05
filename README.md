@@ -131,6 +131,17 @@ Many cases are expected to fail; the client shows the error and goes on with the
 
 `TO_DATE` only exists from MariaDB 12.3, so func_to_date fails on 11.8. For packages, run `setup_employees.sql` first.
 
+## Run everything at once
+
+One command per MariaDB version runs every topic file and saves what the client printed:
+
+```
+docker exec mariadb-oracle-mode    sh /scripts/run_all.sh
+docker exec mariadb-oracle-mode-12 sh /scripts/run_all.sh
+```
+
+The output goes to `sql/mariadb/results/<version>/`: one file per script (`<topic>__<file>.txt`, every statement followed by its result, errors and warnings) and a `summary.txt` with the number of errors per file. Many errors are expected, because the tests check what MariaDB rejects; each topic's `notes.md` says which. Comparing the two `summary.txt` files shows what changed between 11.8 and 12.3 (for example `func_to_date`, which only works from 12.3). The results of our own run are committed, so you can compare yours with them.
+
 ## 4. Run the HR migration
 
 The Oracle originals are in `sql/oracle/human_resources/` (unchanged, with Oracle's `LICENSE.txt`). Our MariaDB versions are in `sql/mariadb/human_resources_migrated/`. In a client on `mariadb-oracle-mode`:
@@ -153,7 +164,14 @@ UNION ALL SELECT 'employees', COUNT(*) FROM employees UNION ALL SELECT 'jobs', C
 UNION ALL SELECT 'job_history', COUNT(*) FROM job_history;
 ```
 
-On Windows, `run.bat` runs the same three scripts and saves the errors to `logs/final/`.
+On Windows, `run.bat` runs the same three scripts and saves the errors to `logs/final/`. It reads the MariaDB root password from the variable `MYPW`, so set it first in the same Command Prompt, then give a name for the log file:
+
+```
+set MYPW=your MARIADB_ROOT_PASSWORD from .env
+run.bat my_run
+```
+
+It prints the number of `ERROR` lines in `logs\final\my_run.err` (0 means the load was clean).
 
 ## Repository layout
 
@@ -161,6 +179,8 @@ On Windows, `run.bat` runs the same three scripts and saves the errors to `logs/
 FINDINGS.md                         results, one section per topic (start here)
 MIGRATION_CHECKLIST.md              every change the HR port needed: Oracle construct, MariaDB result, fix
 sql/mariadb/t/<topic>/              topic tests: <topic>.sql, variations.sql, notes.md
+sql/mariadb/run_all.sh              runs every topic on one server (see Run everything at once)
+sql/mariadb/results/<version>/      saved output of run_all.sh for 11.8.9 and 12.3.3
 sql/mariadb/human_resources_migrated/   HR schema, ported to MariaDB
 sql/oracle/human_resources/         HR schema, Oracle original (Oracle's license)
 sql/future_topics/                  Oracle-only notes for exceptions, sequences, triggers (MariaDB not run yet)

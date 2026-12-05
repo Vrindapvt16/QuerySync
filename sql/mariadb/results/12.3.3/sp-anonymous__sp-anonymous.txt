@@ -1,0 +1,681 @@
+--------------
+DROP TABLE IF EXISTS t1
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1051): Unknown table 'sql_practice.t1'
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+BEGIN NOT ATOMIC
+ SELECT 1 AS a;
+END
+--------------
+
++---+
+| a |
++---+
+| 1 |
++---+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+BEGIN NOT ATOMIC
+  DECLARE
+    i INT DEFAULT 5;
+    x INT DEFAULT 10;
+  BEGIN
+  <<label>>
+  WHILE i > 3 LOOP
+    i:= i - 1;
+    SELECT i;
+  END LOOP label;
+  END;
+END
+--------------
+
++------+
+| i    |
++------+
+|    4 |
++------+
+1 row in set
+
++------+
+| i    |
++------+
+|    3 |
++------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+BEGIN
+ SELECT 1 AS a;
+END
+--------------
+
++---+
+| a |
++---+
+| 1 |
++---+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+BEGIN
+  INSERT INTO t1 VALUES(20);
+  INSERT INTO t1 VALUES(30);
+  ROLLBACK;
+END;
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
+Empty set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+BEGIN
+  INSERT INTO t1 VALUES(20);
+  INSERT INTO t1 VALUES(30);
+END;
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+ROLLBACK
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
+Empty set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+BEGIN
+  INSERT INTO t1 VALUES(20);
+  INSERT INTO t1 VALUES(30);
+  COMMIT;
+END;
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
++------+
+| a    |
++------+
+|   10 |
+|   20 |
+|   30 |
++------+
+3 rows in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+BEGIN
+  INSERT INTO t1 VALUES(20);
+  INSERT INTO t1 VALUES(30);
+END;
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+COMMIT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
++------+
+| a    |
++------+
+|   10 |
+|   20 |
+|   30 |
++------+
+3 rows in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT NOT NULL PRIMARY KEY) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+ERROR 1062 (23000) at line 125: Duplicate entry '20' for key 'PRIMARY'
+--------------
+BEGIN
+  INSERT INTO t1 VALUES(20);
+  INSERT INTO t1 VALUES(20);
+END;
+--------------
+
+Error (Code 1062): Duplicate entry '20' for key 'PRIMARY'
+Note (Code 4094): At line 3 in anonymous block
+--------------
+COMMIT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
++----+
+| a  |
++----+
+| 10 |
+| 20 |
++----+
+2 rows in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT NOT NULL PRIMARY KEY) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+BEGIN
+  INSERT INTO t1 VALUES(20);
+  INSERT INTO t1 VALUES(20);
+EXCEPTION
+  WHEN DUP_VAL_ON_INDEX THEN NULL;
+END;
+--------------
+
+Query OK, 1 row affected
+
+--------------
+COMMIT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
++----+
+| a  |
++----+
+| 10 |
+| 20 |
++----+
+2 rows in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+DECLARE
+  a20 INT:=20;
+  a30 INT:=30;
+BEGIN
+  INSERT INTO t1 VALUES(a20);
+  INSERT INTO t1 VALUES(a30);
+  ROLLBACK;
+END;
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
+Empty set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+DECLARE
+  a20 INT:=20;
+  a30 INT:=30;
+BEGIN
+  INSERT INTO t1 VALUES(a20);
+  INSERT INTO t1 VALUES(a30);
+END;
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+ROLLBACK
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
+Empty set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+DECLARE
+  a20 INT:=20;
+  a30 INT:=30;
+BEGIN
+  INSERT INTO t1 VALUES(a20);
+  INSERT INTO t1 VALUES(a30);
+  COMMIT;
+END;
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
++------+
+| a    |
++------+
+|   10 |
+|   20 |
+|   30 |
++------+
+3 rows in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+DECLARE
+  a20 INT:=20;
+  a30 INT:=30;
+BEGIN
+  INSERT INTO t1 VALUES(a20);
+  INSERT INTO t1 VALUES(a30);
+END;
+--------------
+
+Query OK, 2 rows affected
+
+--------------
+COMMIT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
++------+
+| a    |
++------+
+|   10 |
+|   20 |
+|   30 |
++------+
+3 rows in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=OFF
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a INT NOT NULL PRIMARY KEY) ENGINE=InnoDB
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (10)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+DECLARE
+  a20 INT:=20;
+BEGIN
+  INSERT INTO t1 VALUES(a20);
+  INSERT INTO t1 VALUES(a20);
+EXCEPTION
+  WHEN DUP_VAL_ON_INDEX THEN NULL;
+END;
+--------------
+
+Query OK, 1 row affected
+
+--------------
+COMMIT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT * FROM t1
+--------------
+
++----+
+| a  |
++----+
+| 10 |
+| 20 |
++----+
+2 rows in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET AUTOCOMMIT=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+Bye

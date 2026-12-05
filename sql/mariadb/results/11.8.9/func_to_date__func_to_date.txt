@@ -1,0 +1,1525 @@
+--------------
+SET sql_mode=''
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP TABLE IF EXISTS t, t1
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1051): Unknown table 'sql_practice.t,sql_practice.t1'
+--------------
+DROP VIEW IF EXISTS v
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 4092): Unknown VIEW: 'sql_practice.v'
+--------------
+SET NAMES utf8mb4
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET time_zone=_latin1'+03:00'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET timestamp=1100000000
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT NOW()
+--------------
+
++---------------------+
+| NOW()               |
++---------------------+
+| 2004-11-09 14:33:20 |
++---------------------+
+1 row in set
+
+--------------
+select weekday(NOW())
+--------------
+
++----------------+
+| weekday(NOW()) |
++----------------+
+|              1 |
++----------------+
+1 row in set
+
+ERROR 1305 (42000) at line 26: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 27: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 28: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 29: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 32: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 33: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 34: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 35: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 38: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 39: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 40: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 41: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 42: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 45: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 46: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 47: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 48: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 49: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 50: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1064 (42000) at line 51: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '10(12)AM' ON CONVERSION ERROR, 'MI(HH12)AM')' at line 1
+ERROR 1064 (42000) at line 52: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '10(11)AM' ON CONVERSION ERROR, 'MI(HH12)AM')' at line 1
+ERROR 1305 (42000) at line 55: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 56: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 59: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 60: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 63: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 65: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 66: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 67: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 68: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 69: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 72: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 73: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 75: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 76: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 77: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 78: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 79: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 80: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 81: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 83: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 84: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 86: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 87: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 88: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 89: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 91: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_DATE('2025/10/26', 'YYYY/MM/DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-OCT-25', 'DD-MON-RR') as x
+--------------
+
+--------------
+SELECT TO_DATE('October 26, 2025', 'MONTH DD, YYYY') as x
+--------------
+
+--------------
+SELECT TO_DATE('20220109','YYYY-MM-DD') AS x
+--------------
+
+--------------
+SELECT TO_DATE('26-OCT-60', 'DD-MON-RR') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-OCT-25', 'DD-MON-RR') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-OCT-15', 'DD-MON-RR') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-OCT-5', 'DD-MON-RR') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-300', 'YYYY-DDD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2000-366', 'YYYY-DDD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2000-365', 'YYYY-DDD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-0', 'YYYY-DDD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2001-366', 'YYYY-DDD') as x
+--------------
+
+--------------
+SELECT TO_DATE('14:30:25', 'HH24:MI:SS') as x
+--------------
+
+--------------
+SELECT TO_DATE('08:30:25', 'HH:MI:SS') as x
+--------------
+
+--------------
+SELECT TO_DATE('08:30:25 PM', 'HH:MI:SS AM') as x
+--------------
+
+--------------
+SELECT TO_DATE('08:30:25 AM', 'HH:MI:SS AM') as x
+--------------
+
+--------------
+SELECT TO_DATE('08:30:25 AM', 'HH:MI:SS A.M.') as x
+--------------
+
+--------------
+SELECT TO_DATE('08:30:25 AM', 'HH:MI:SS P.M.') as x
+--------------
+
+--------------
+SELECT TO_DATE('2026-01' DEFAULT '10(12)AM' ON CONVERSION ERROR, 'MI(HH12)AM')
+--------------
+
+--------------
+SELECT TO_DATE('2026-01' DEFAULT '10(11)AM' ON CONVERSION ERROR, 'MI(HH12)AM')
+--------------
+
+--------------
+SELECT TO_DATE('Tuesday', 'DAY') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-OCT-25 Sunday', 'DD-MON-YY DAY') as x
+--------------
+
+--------------
+SELECT TO_DATE('October', 'MONTH') as x
+--------------
+
+--------------
+SELECT TO_DATE('Oct', 'MON') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-10-26 10:30:25.123456', 'YYYY-MM-DD HH:MI:SS.FF') AS result
+--------------
+
+--------------
+SELECT TO_DATE('2025-10-26 10:30:25.123456', 'YYYY-MM-DD HH:MI:SS.FF6') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-10-26 10:30:25.123', 'YYYY-MM-DD HH:MI:SS.FF') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-10-26 10:30:25.12', 'YYYY-MM-DD HH:MI:SS.FF2') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-10-26 10:30:25.129', 'YYYY-MM-DD HH:MI:SS.FF2') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-10-26 10:30:123:34', 'YYYY-MM-DD HH:MI:FF3:SS') as x
+--------------
+
+--------------
+SELECT TO_DATE('0', 'YYY') as x
+--------------
+
+--------------
+SELECT TO_DATE('25', 'YYY') as x
+--------------
+
+--------------
+SELECT TO_DATE('0', 'RRRR') as x
+--------------
+
+--------------
+SELECT TO_DATE('25', 'RRRR') as x
+--------------
+
+--------------
+SELECT TO_DATE('100', 'RRRR') as x
+--------------
+
+--------------
+SELECT TO_DATE('999', 'RRRR') as x
+--------------
+
+--------------
+SELECT TO_DATE('1000-12', 'RRRR-MM') as x
+--------------
+
+--------------
+SELECT TO_DATE('110322','DD-MM-RR') AS x
+--------------
+
+--------------
+SELECT TO_DATE('110322','DD-MM-RRRR') AS x
+--------------
+
+--------------
+SELECT TO_DATE('0', 'Y') as x
+--------------
+
+--------------
+SELECT TO_DATE('1', 'Y') as x
+--------------
+
+--------------
+SELECT TO_DATE('Tue', 'DY')
+--------------
+
+--------------
+SELECT TO_DATE('tue', 'DY')
+--------------
+
+--------------
+SELECT TO_DATE('Mon', 'DY')
+--------------
+
+--------------
+SELECT TO_DATE('0  a', 'YYY') as x
+--------------
+
+--------------
+SET STATEMENT timestamp = UNIX_TIMESTAMP('2025-12-19') FOR SELECT TO_DATE('FRI', 'DY')
+--------------
+
+--------------
+SET timestamp = DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1064 (42000) at line 94: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2000-01-01' ON CONVERSION ERROR, 'YYYY-MM-DD')))' at line 1
+ERROR 1146 (42S02) at line 95: Table 'sql_practice.t' doesn't exist
+ERROR 1051 (42S02) at line 96: Unknown table 'sql_practice.t'
+--------------
+CREATE TABLE t (d DATETIME, vd VARCHAR(32) AS (TO_DATE(d DEFAULT '2000-01-01' ON CONVERSION ERROR, 'YYYY-MM-DD')))
+--------------
+
+--------------
+SHOW CREATE TABLE t
+--------------
+
+--------------
+DROP TABLE t
+--------------
+
+--------------
+SET timestamp=1100000000
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (p int primary key, date char(30), format char(30))
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 values (1,"2025-10-01", "YYYY-MM-DD"),
+                      (2,"2025-10-02", "YYYY-MM-XX"),
+                      (3,"2025-10-03 01:02:03", "YYYY-MM-DD HH:MI:SS")
+--------------
+
+Query OK, 3 rows affected
+Records: 3  Duplicates: 0  Warnings: 0
+
+ERROR 1305 (42000) at line 105: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 106: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+select TO_DATE(date,format) from t1
+--------------
+
+--------------
+select TO_DATE(date,format) from t1 where p != 2
+--------------
+
+--------------
+drop table t1
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1064 (42000) at line 109: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2020-01-01' ON CONVERSION ERROR, 'YYYY-MM-DD') AS x FROM dual' at line 1
+ERROR 1146 (42S02) at line 110: Table 'sql_practice.v' doesn't exist
+ERROR 4092 (42S02) at line 111: Unknown VIEW: 'sql_practice.v'
+ERROR 1305 (42000) at line 113: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1146 (42S02) at line 114: Table 'sql_practice.v' doesn't exist
+ERROR 4092 (42S02) at line 115: Unknown VIEW: 'sql_practice.v'
+--------------
+CREATE OR REPLACE VIEW v AS SELECT TO_DATE(NULL DEFAULT '2020-01-01' ON CONVERSION ERROR, 'YYYY-MM-DD') AS x FROM dual
+--------------
+
+--------------
+select * from v
+--------------
+
+--------------
+drop view v
+--------------
+
+--------------
+CREATE VIEW v AS SELECT TO_DATE('2026-01 MAIO,SEXTA-FEIRA', 'YYYY-DD MONTH, DAY','NLS_DATE_LANGUAGE=''BRAZILIAN PORTUGUESE''') AS f
+--------------
+
+--------------
+SHOW CREATE VIEW v
+--------------
+
+--------------
+DROP VIEW v
+--------------
+
+--------------
+CREATE ALGORITHM=TEMPTABLE VIEW v AS select '2026-01-01' AS a
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 118: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT * FROM v WHERE TO_DATE('10','HH') = a
+--------------
+
+--------------
+DROP VIEW v
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 122: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 123: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 126: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 132: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 133: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 134: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 135: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 136: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 137: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 140: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 141: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 144: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 145: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 146: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 149: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 150: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 151: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 152: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 154: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 156: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 159: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 161: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 165: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 166: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 167: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 168: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 174: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 175: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 176: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 182: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 183: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 184: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 185: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 186: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 187: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 188: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 191: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 192: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 193: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 194: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 195: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 196: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 197: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 198: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 199: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 200: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 201: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 202: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 203: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_DATE('26-10-1000 AD', 'DD-MM-YYYY AD') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-10-1000 A.D.', 'DD-MM-YYYY A.D.') as x
+--------------
+
+--------------
+SELECT TO_DATE(NULL, 'YYYY-MM-DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('0207','MM/YY')
+--------------
+
+--------------
+SELECT TO_DATE('02#07','MM/YY')
+--------------
+
+--------------
+SELECT TO_DATE('2001 -- 10','YYYY - MM')
+--------------
+
+--------------
+SELECT TO_DATE('1920-12','YYYY--MM')
+--------------
+
+--------------
+SELECT TO_DATE('1920--12','YYYY"--"MM')
+--------------
+
+--------------
+SELECT TO_DATE('-','-')
+--------------
+
+--------------
+SELECT TO_DATE('25	05 3','YY MM DD')
+--------------
+
+--------------
+SELECT TO_DATE('25	05 3  ','YY MM DD')
+--------------
+
+--------------
+select TO_DATE('2023-01-02 hello 03:04:05', 'YYYY-MM-DD "hello" HH24:MI:SS')
+--------------
+
+--------------
+select TO_DATE('2023-01-02 "03:04:05"', 'YYYY-MM-DD #HH24:MI:SS#')
+--------------
+
+--------------
+select TO_DATE('2023X', 'YYYY"x"')
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 ПРИвет 03:04:05', 'YYYY-MM-DD "приВЕТ" HH24:MI:SS')
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 가 03:04:05', 'YYYY-MM-DD "가" HH24:MI:SS') AS c
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 豈 03:04:05', 'YYYY-MM-DD "豈" HH24:MI:SS') AS c
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 Ａ03:04:05', 'YYYY-MM-DD "ａ" HH24:MI:SS') AS c
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 à 03:04:05' COLLATE utf8mb4_general_ci,
+               'YYYY-MM-DD "a" HH24:MI:SS') AS c
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 à 03:04:05' COLLATE utf8mb4_general_ci,
+               'YYYY-MM-DD "A" HH24:MI:SS') AS c
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 à 03:04:05' COLLATE utf8mb4_bin,
+               'YYYY-MM-DD "a" HH24:MI:SS') AS c
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 à 03:04:05' COLLATE utf8mb4_bin,
+               'YYYY-MM-DD "à" HH24:MI:SS') AS c
+--------------
+
+--------------
+SELECT TO_DATE('2026-01-01', NULL)
+--------------
+
+--------------
+SELECT TO_DATE(NULL, "YYYY") as x
+--------------
+
+--------------
+SELECT TO_DATE('1921', '') as x
+--------------
+
+--------------
+SELECT TO_DATE('','')
+--------------
+
+--------------
+SELECT TO_DATE('2001 - - 10','YYYY - MM')
+--------------
+
+--------------
+SELECT TO_DATE('02#/07','MM/YY')
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 helloa 03:04:05', 'YYYY-MM-DD "hello" HH24:MI:SS')
+--------------
+
+--------------
+SELECT TO_DATE('201-02','Y-MM-DD') AS x
+--------------
+
+--------------
+SELECT TO_DATE('2-2-3','Y-MM-DD') AS x
+--------------
+
+--------------
+SELECT TO_DATE('202-03','Y-MM-DD') AS x
+--------------
+
+--------------
+SELECT TO_DATE('20220109 1','YYYY-MM-DD HH') AS x
+--------------
+
+--------------
+SELECT TO_DATE('202210', 'YYYYMM') as x
+--------------
+
+--------------
+SELECT TO_DATE('0012003','DDD-YYYY') AS x
+--------------
+
+--------------
+SELECT TO_DATE('2003001','DDD-YYYY') AS x
+--------------
+
+--------------
+SELECT TO_DATE('21-02','Y-MM-DD') AS x
+--------------
+
+--------------
+SELECT TO_DATE('21-01-09','Y-MM-DD')
+--------------
+
+--------------
+SELECT TO_DATE('02--01','MM-Y-DD') AS x
+--------------
+
+--------------
+SELECT TO_DATE('202203019','YYYY-MM-DD') AS x
+--------------
+
+--------------
+SELECT TO_DATE('112022039','DD-YYYY-MM') AS x
+--------------
+
+--------------
+SELECT TO_DATE('110320229','DD-MM-YYYY') AS x
+--------------
+
+--------------
+SELECT TO_DATE('110320229','DD-MM-SYYYY') AS x
+--------------
+
+--------------
+SELECT TO_DATE('110320229','DD-MM-RRRR') AS x
+--------------
+
+--------------
+SELECT TO_DATE('1103229','DD-MM-RR') AS x
+--------------
+
+--------------
+SELECT TO_DATE('1103229','DD-MM-RRRR') AS x
+--------------
+
+--------------
+SELECT TO_DATE('20223','YYYY-MI') AS x
+--------------
+
+--------------
+SELECT TO_DATE('20223','YYYY-SS') AS x
+--------------
+
+--------------
+SELECT TO_DATE('00120031','DDD-YYYY') AS x
+--------------
+
+--------------
+SELECT TO_DATE('200301','YYYY-DDD') AS x
+-------ERROR 1305 (42000) at line 204: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 206: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 207: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 213: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 214: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 215: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 216: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 217: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 218: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 219: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 220: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 221: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 222: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 223: FUNCTION sql_practice.TO_DATE does not exist
+-------
+
+--------------
+SELECT TO_DATE('202201091','SYYYY-MM-DD') AS x
+--------------
+
+--------------
+SELECT TO_DATE('0221', 'YYYYMM') as x
+--------------
+
+--------------
+SELECT TO_DATE('Not a date', 'YYYY-MM-DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-02-30', 'YYYY-MM-DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-10-1000 BC', 'DD-MM-YYYY BC') as x
+--------------
+
+--------------
+SELECT TO_DATE('Monday', 'DAY') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-abc-25', 'DD-MON-RR') as x
+--------------
+
+--------------
+SELECT TO_DATE('10', 'Y') as x
+--------------
+
+--------------
+SELECT TO_DATE('100', 'YY') as x
+--------------
+
+--------------
+SELECT TO_DATE('1000', 'YYY') as x
+--------------
+
+--------------
+SELECT TO_DATE('10000', 'RRRR') as x
+--------------
+
+--------------
+SELECT TO_DATE('10000', 'YYYY') as x
+--------------
+
+--------------
+SELECT TO_DATE('10000', 'SYYYY') as x
+--------------
+
+--------------
+SET timestamp=unix_timestamp("2025-01-31")
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 226: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 227: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 228: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 231: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 232: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 233: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 234: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 235: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 237: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 239: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 243: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 245: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 247: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 249: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 251: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 253: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 255: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 257: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 259: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 260: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 261: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 263: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 265: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_DATE('January', 'MONTH') as x
+--------------
+
+--------------
+SELECT TO_DATE('February', 'MONTH') as x
+--------------
+
+--------------
+SELECT TO_DATE('08:30:25 PX', 'HH:MI:SS AM') as x
+--------------
+
+--------------
+select TO_DATE('2023-01-02 "03:04:05"', 'YYYY-MM-DD """"HH24:MI:SS""""')
+--------------
+
+--------------
+select TO_DATE('2023-01-02 hello 03:04:05', 'YYYY-MM-DD HH24:MI:SS')
+--------------
+
+--------------
+select TO_DATE('2023-01-02 03:04:05', 'YYYY-MM-DD "hello" HH24:MI:SS')
+--------------
+
+--------------
+select TO_DATE('2023-01-02 "03:04:05"', 'YYYY-MM-DD ""HH24:MI:SS""')
+--------------
+
+--------------
+SELECT TO_DATE('1920-12','YYYY"--"MM')
+--------------
+
+--------------
+SELECT TO_DATE('1920-12','YYYY"-MM')
+--------------
+
+--------------
+SELECT TO_DATE('2023-01-02 helloa 03:04:05', 'YYYY-MM-DD "hello HH24:MI:SS')
+--------------
+
+--------------
+select TO_DATE('2023-01-02 hello 03:04:05', 'YYYY-MM-DD hello HH24:MI:SS')
+--------------
+
+--------------
+SELECT TO_DATE('2025-10-26 10:30:25.123456', 'YYYY-MM-DD HH:MI:SS.FF0') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-10-26 26', 'YYYY-MM-DD DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-2025-10-26', 'YYYY-YYYY-MM-DD DD') as x
+--------------
+
+--------------
+SELECT TO_DATE() AS x
+--------------
+
+--------------
+SELECT TO_DATE(NULL) AS x
+--------------
+
+--------------
+SELECT TO_DATE('2026-01-01') AS x
+--------------
+
+--------------
+SELECT TO_DATE('2','IW') AS x
+--------------
+
+--------------
+SELECT TO_DATE('','hello') as x
+--------------
+
+--------------
+SELECT TO_DATE('','"hello"') as x
+--------------
+
+--------------
+SELECT TO_DATE('abc','"hello"') as x
+--------------
+
+--------------
+SELECT TO_DATE('2024-11-01 00:00:00', 'SYY-MM-DD HH24:MI:SS') as x
+--------------
+
+--------------
+SELECT TO_DATE('P.M','P.M') AS x
+--------------
+
+--------------
+CREATE TABLE t (c GEOMETRYCOLLECTION)
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 269: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 271: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1064 (42000) at line 273: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'c ON CONVERSION ERROR, 'YYYY-MM-DD') from t' at line 1
+--------------
+SELECT TO_DATE(c,'YYYY-MM-DD') FROM t
+--------------
+
+--------------
+SELECT TO_DATE('2025-01-02',c) FROM t
+--------------
+
+--------------
+SELECT TO_DATE('2025-01-02', DEFAULT c ON CONVERSION ERROR, 'YYYY-MM-DD') from t
+--------------
+
+--------------
+DROP TABLE t
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1064 (42000) at line 280: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2024-01-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x' at line 1
+ERROR 1064 (42000) at line 281: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2024-01-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x' at line 1
+ERROR 1064 (42000) at line 283: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT NULL ON CONVERSION ERROR, 'YYYY-MM-DD') as x' at line 1
+ERROR 1064 (42000) at line 285: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2025-12-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x' at line 1
+ERROR 1064 (42000) at line 286: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2025-14-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x' at line 1
+ERROR 1901 (HY000) at line 293: Function or expression '`to_date`()' cannot be used in the GENERATED ALWAYS AS clause of `c2`
+ERROR 1901 (HY000) at line 299: Function or expression '`to_date`()' cannot be used in the GENERATED ALWAYS AS clause of `c2`
+ERROR 1305 (42000) at line 308: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 309: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 310: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 312: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 313: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 314: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 315: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 316: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 317: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 318: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 319: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 320: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 321: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_DATE(NULL DEFAULT '2024-01-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('not a date' DEFAULT '2024-01-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025' DEFAULT NULL ON CONVERSION ERROR, 'YYYY-MM-DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-13-02' DEFAULT '2025-12-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x
+--------------
+
+--------------
+SELECT TO_DATE('2025-13-02' DEFAULT '2025-14-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x
+--------------
+
+--------------
+create or replace table t1 (
+c1 varchar(10),
+c2 datetime as (to_date(c1,'MM')) virtual,
+key(c2))
+--------------
+
+--------------
+create or replace table t1 (
+c1 varchar(10),
+c2 datetime as (to_date(c1, "YYYY-MM-DD HH:MM:SS")) virtual,
+key(c2))
+--------------
+
+--------------
+SELECT TO_DATE(' 2024-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN') AS x
+--------------
+
+--------------
+SELECT TO_DATE(' 2024-January-01 00:00:00', 'YYYY-MONTH-DD HH24:MI:SS', '  NLS_CALENDAR = GREGORIAN  NLS_DATE_LANGUAGE =en_AU   ') AS x
+--------------
+
+--------------
+SELECT TO_DATE(' 2024-February-01 00:00:00', 'YYYY-MONTH-DD HH24:MI:SS', '  NLS_CALENDAR = GREGORIAN  NLS_DATE_LANGUAGE ="en_AU"   ') AS x
+--------------
+
+--------------
+SELECT TO_DATE('January 15, 1989, 11:00 A.M.', 'Month dd, YYYY, HH:MI A.M.', 'NLS_DATE_LANGUAGE = American') AS x
+--------------
+
+--------------
+SELECT TO_DATE('Januar 15, 1989, 11:00 A.M.', 'Month dd, YYYY, HH:MI A.M.', 'NLS_DATE_LANGUAGE = German') AS x
+--------------
+
+--------------
+SELECT TO_DATE('Ja 15, 1989, 11:00 A.M.', 'Month dd, YYYY, HH:MI A.M.', 'NLS_DATE_LANGUAGE = German') AS x
+--------------
+
+--------------
+SELECT TO_DATE('15 Heinäkuu 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=FINNISH') AS x
+--------------
+
+--------------
+SELECT TO_DATE('15 HEINÄKUU 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=FINNISH') AS x
+--------------
+
+--------------
+SELECT TO_DATE('15 HEINÄ 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=FINNISH') AS x
+--------------
+
+--------------
+SELECT TO_DATE('15 4月 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=JAPANESE') as x
+--------------
+
+--------------
+SELECT TO_DATE('15 tháng tư 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=VIETNAMESE') AS x
+--------------
+
+--------------
+SELECT TO_DATE('15 tháng 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=VIETNAMESE') AS x
+--------------
+
+--------------
+SELECT 1 FROM DUAL WHERE TO_DATE( '2026 JANUARY 01', 'YYYY MONTH DD', 'NLS_DATE_LANGUAGE=ENGLISH' )
+--------------
+
+--------------
+CREATE TABLE t1 (a VARCHAR(32) CHARACTER SET latin1)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES ('2026-März-01')
+--------------
+
+Query OK, 1 row affected
+
+ERROR 1305 (42000) at line 325: FUNCTION sql_practice.to_date does not exist
+ERROR 1305 (42000) at line 326: FUNCTION sql_practice.to_date does not exist
+--------------
+SELECT a, to_date(a, 'YYYY-MONTH-DD') AS d FROM t1
+--------------
+
+--------------
+SELECT a, to_date(a, 'YYYY-MONTH-DD','NLS_DATE_LANGUAGE=GERMAN') AS d FROM t1
+--------------
+
+--------------
+SET @@lc_time_names='de_DE'
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 328: FUNCTION sql_practice.to_date does not exist
+--------------
+SELECT a, to_date(a, 'YYYY-MONTH-DD') AS d FROM t1
+--------------
+
+--------------
+SET @@lc_time_names=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 335: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 336: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 337: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1064 (42000) at line 338: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2025-10-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x' at line 1
+ERROR 1064 (42000) at line 344: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'DEFAULT '2000-01-01' ON CONVERSION ERROR, ?)' at line 1
+ERROR 1243 (HY000) at line 346: Unknown prepared statement handler (stmt) given to EXECUTE
+ERROR 1243 (HY000) at line 347: Unknown prepared statement handler (stmt) given to EXECUTE
+ERROR 1243 (HY000) at line 348: Unknown prepared statement handler (stmt) given to DEALLOCATE PREPARE
+ERROR 1305 (42000) at line 353: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 354: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 356: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 357: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 358: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 359: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 360: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 361: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 362: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 364: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 365: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+explain extended SELECT TO_DATE(' 2024-11-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN') AS x
+--------------
+
+--------------
+explain extended SELECT TO_DATE(' 2024-11-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS') as x
+--------------
+
+--------------
+explain extended SELECT TO_DATE(' 2024-11-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS') as x
+--------------
+
+--------------
+explain extended SELECT TO_DATE('2025-13-02' DEFAULT '2025-10-02' ON CONVERSION ERROR, 'YYYY-MM-DD') as x
+--------------
+
+--------------
+PREPARE stmt FROM "SELECT TO_DATE('2026-01-01' DEFAULT '2000-01-01' ON CONVERSION ERROR, ?)"
+--------------
+
+--------------
+execute stmt using "qqq"
+--------------
+
+--------------
+execute stmt using "YYYY-MM-DD"
+--------------
+
+--------------
+deallocate prepare stmt
+--------------
+
+--------------
+SELECT TO_DATE('2024-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=VICTORIAN') AS x
+--------------
+
+--------------
+SELECT TO_DATE('January 15, 1989, 11:00 A.M.', 'Month dd, YYYY, HH:MI A.M.', 'NLS_DATE_LANGUAGE = German') AS x
+--------------
+
+--------------
+SELECT TO_DATE('January 15, 1989, 11:00 A.M.', 'Month dd, YYYY, HH:MI A.M.', 'NLS_DATE_LANGUAGE = not_exists')
+--------------
+
+--------------
+SELECT TO_DATE('2024-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_XX=YYY') AS x
+--------------
+
+--------------
+SELECT TO_DATE('2024-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', '=YYY') AS x
+--------------
+
+--------------
+SELECT TO_DATE('2024-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'XX=') AS x
+--------------
+
+--------------
+SELECT TO_DATE('2024-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'XX=') AS x
+--------------
+
+--------------
+SELECT TO_DATE('2024-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'A=B C=') AS x
+--------------
+
+--------------
+SELECT TO_DATE('2024-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'A=B =D') AS x
+--------------
+
+--------------
+SELECT TO_DATE('15 H 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=FINNISH') AS x
+--------------
+
+--------------
+SELECT TO_DATE('15 Heinäkuu 2024','DD "Heinäkuu" YYYY','NLS_DATE_LANGUAGE=FINNISH') AS x
+--------------
+
+--------------
+set @a='NLS_DATE_LANGUAGE = American'
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 368: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 374: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 375: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 376: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 378: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 379: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 380: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 381: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 382: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 383: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 384: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 385: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 386: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 387: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 388: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 389: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 390: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 391: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 392: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 393: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 394: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 395: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 396: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 397: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 398: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 399: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 400: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 401: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 402: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 403: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 404: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 405: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_DATE('January 15, 1989, 11:00 A.M.', 'Month dd, YYYY, HH:MI A.M.', @a)
+--------------
+
+--------------
+SELECT TO_DATE('10002610', 'RR-DD-MM') as '1000-26-10'
+--------------
+
+--------------
+SELECT TO_DATE('26-OCT-100', 'DD-MON-RR') as x
+--------------
+
+--------------
+SELECT TO_DATE('26-OCT-1925', 'DD-MON-RR') as x
+--------------
+
+--------------
+SELECT TO_DATE('15 3월 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=KOREAN') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 פברואר 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=HEBREW') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ابريل 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=EGYPTIAN') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ಜೂನ್ 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=KANNADA') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 հունիս 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=ARMENIAN') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 មិថុនា 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=KHMER') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ජූනි 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=SINHALA') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 iýun 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=TURKMEN') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 জুন 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=ASSAMESE') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 iyun 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=AZERBAIJANI') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 জুন 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=BANGLA') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 маусым 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE="CYRILLIC KAZAKH"') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 июн 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE="CYRILLIC UZBEK"') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 iyun 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE="LATIN UZBEK"') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ޖޫން 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=DIVEHI') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 Meitheamh 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=IRISH') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ມິຖຸນາ 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=LAO') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 juni 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE="LATIN BOSNIAN"') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 جون 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=DARI') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ജൂൺ 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=MALAYALAM') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 Ġunju 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=MALTESE') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 जून 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=MARATHI') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 जुन 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=NEPALI') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ଜୁନ 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=ORIYA') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ژوئن 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=PERSIAN') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 ਜੂਨ 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=PUNJABI') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 червень 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=UKRAINIAN') AS x FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('20 серпня 2024','DD MONTH YYYY','NLS_DATE_LANGUAGE=UKRAINIAN') AS x FROM DUAL
+--------------
+
+--------------
+SET sql_mode='ORACLE'
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 415: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 417: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 419: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 421: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 423: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 425: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 427: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 429: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 431: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 433: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 437: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 439: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 441: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 443: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 445: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 447: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 449: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 451: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 455: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 457: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 459: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 461: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 463: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 465: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 469: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 471: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 473: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 475: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 477: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 479: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 481: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 483: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 485: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 487: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 489: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 492: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_DATE('2001 2001', 'YYYY YYYY') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('2001 001', 'YYYY YYY') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('2025 2025', 'YYYY IYYY') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('2025 2025', 'YYYY RRRR') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('2025 25', 'YYYY YY') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('2025 25', 'IYYY YY') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('2025 25', 'RRRR RR') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('25 25', 'YY RR') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('025 025', 'YYY IYY') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('5 5', 'Y I') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('February February', 'MONTH MONTH') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('12 12', 'MM MM') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('Feb February', 'MON MONTH') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('12 Dec', 'MM MON') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('12 December', 'MM MONTH') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('12 XII', 'MM RM') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('Dec XII', 'MON RM') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('December XII', 'MONTH RM') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('Monday Mon', 'DAY DY') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('Mon Mon', 'DY DY') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('20 20', 'DD DD') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('Monday 2', 'DAY D') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('Mon 2', 'DY D') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('15 150', 'DD DDD') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('10 10', 'HH24 HH24') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('30 30', 'MI MI') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('45 45', 'SS SS') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('10 10', 'HH HH12') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('10 22', 'HH HH24') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('10 22', 'HH12 HH24') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('AM PM', 'AM PM') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('A.M. P.M.', 'A.M. P.M.') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('AM A.M.', 'AM A.M.') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('1 2', 'WW IW') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('123 456', 'FF FF') FROM DUAL
+--------------
+
+--------------
+SELECT TO_DATE('2026 100', 'YYYY DDD') FROM DUAL
+--------------
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET SESSION lc_time_names='ar_DZ'
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 503: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 506: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_DATE('Wednesday, June 2, 2014', 'Day, Month DD, YYYY')
+--------------
+
+--------------
+SELECT TO_DATE('Wednesday, June 2, 2014', 'Day, Month DD, YYYY', 'NLS_DATE_LANGUAGE=ar_DZ')
+--------------
+
+--------------
+SET lc_time_names='en_US'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET timestamp=UNIX_TIMESTAMP('2001-01-01 10:00:00')
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 515: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 516: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 517: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 518: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 521: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_DATE('2002 - AD', 'YYYY AD') AS t
+--------------
+
+--------------
+SELECT TO_DATE('2024---01---01', 'YYYYMMDD') AS t
+--------------
+
+--------------
+SELECT TO_DATE('2024 . 05 . 10', 'YYYYMMDD') AS t
+--------------
+
+--------------
+SELECT TO_DATE('2002 February 10', 'YYYY MONTH DD') AS t
+--------------
+
+--------------
+SELECT TO_DATE('-2024-05-10', 'SYYYY-MM-DD') AS t
+--------------
+
+Bye

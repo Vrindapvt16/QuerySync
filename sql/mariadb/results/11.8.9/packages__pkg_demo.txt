@@ -1,0 +1,25 @@
+--------------
+CREATE OR REPLACE PACKAGE pkg_d IS
+  FUNCTION max_raise RETURN NUMBER;
+END pkg_d;
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 4161 (HY000) at line 7: Unknown data type: 'CONSTANT'
+ERROR 1305 (42000) at line 17: FUNCTION sql_practice.pkg_d.max_raise does not exist
+--------------
+CREATE OR REPLACE PACKAGE BODY pkg_d IS
+  c_max_raise_pct CONSTANT NUMBER := 20;
+  FUNCTION max_raise RETURN NUMBER IS
+  BEGIN
+    RETURN c_max_raise_pct;
+  END max_raise;
+END pkg_d;
+--------------
+
+--------------
+SELECT pkg_d.max_raise() AS x
+--------------
+
+Bye

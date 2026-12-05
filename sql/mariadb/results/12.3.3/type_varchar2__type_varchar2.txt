@@ -1,0 +1,73 @@
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE varchar2 (varchar2 INT)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE varchar2
+--------------
+
++----------+---------------------------------------------------------------+
+| Table    | Create Table                                                  |
++----------+---------------------------------------------------------------+
+| varchar2 | CREATE TABLE "varchar2" (
+  "varchar2" int(11) DEFAULT NULL
+) |
++----------+---------------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE varchar2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a VARCHAR2(10))
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+------------------------------------------------------+
+| Table | Create Table                                         |
++-------+------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varchar(10) DEFAULT NULL
+) |
++-------+------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT CAST(123 AS VARCHAR2(10)) FROM DUAL
+--------------
+
++---------------------------+
+| CAST(123 AS VARCHAR2(10)) |
++---------------------------+
+| 123                       |
++---------------------------+
+1 row in set
+
+ERROR 1064 (42000) at line 17: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ') FROM DUAL' at line 1
+--------------
+SELECT CAST(123 AS VARCHAR2) FROM DUAL
+--------------
+
+Bye

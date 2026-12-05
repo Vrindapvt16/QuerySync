@@ -1,0 +1,414 @@
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a DATE)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+---------------------------------------------------+
+| Table | Create Table                                      |
++-------+---------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" datetime DEFAULT NULL
+) |
++-------+---------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=''
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 4161 (HY000) at line 13: Unknown data type: 'unknown.date'
+--------------
+CREATE TABLE t1 (a unknown.DATE)
+--------------
+
+--------------
+SET sql_mode=''
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (
+  def_date DATE,
+  mdb_date mariadb_schema.DATE,
+  ora_date oracle_schema.DATE,
+  max_date maxdb_schema.DATE
+)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                 |
++-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| t1    | CREATE TABLE `t1` (
+  `def_date` date DEFAULT NULL,
+  `mdb_date` date DEFAULT NULL,
+  `ora_date` datetime DEFAULT NULL,
+  `max_date` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci |
++-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                          |
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "def_date" mariadb_schema.date DEFAULT NULL,
+  "mdb_date" mariadb_schema.date DEFAULT NULL,
+  "ora_date" datetime DEFAULT NULL,
+  "max_date" mariadb_schema.date DEFAULT NULL
+) |
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (
+  def_date DATE,
+  mdb_date mariadb_schema.DATE,
+  ora_date oracle_schema.DATE,
+  max_date maxdb_schema.DATE
+)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                               |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "def_date" datetime DEFAULT NULL,
+  "mdb_date" mariadb_schema.date DEFAULT NULL,
+  "ora_date" datetime DEFAULT NULL,
+  "max_date" mariadb_schema.date DEFAULT NULL
+) |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+--------------
+SET sql_mode=''
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                     |
++-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| t1    | CREATE TABLE `t1` (
+  `def_date` datetime DEFAULT NULL,
+  `mdb_date` date DEFAULT NULL,
+  `ora_date` datetime DEFAULT NULL,
+  `max_date` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci |
++-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=''
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a DATE)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES ('2001-01-01')
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------------+
+| Table | Create Table                                                 |
++-------+--------------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" mariadb_schema.date DEFAULT NULL
+) |
++-------+--------------------------------------------------------------+
+1 row in set
+
+--------------
+SELECT * FROM t1
+--------------
+
++------------+
+| a          |
++------------+
+| 2001-01-01 |
++------------+
+1 row in set
+
+--------------
+ALTER TABLE t1 MODIFY a DATE
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+---------------------------------------------------+
+| Table | Create Table                                      |
++-------+---------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" datetime DEFAULT NULL
+) |
++-------+---------------------------------------------------+
+1 row in set
+
+--------------
+SELECT * FROM t1
+--------------
+
++---------------------+
+| a                   |
++---------------------+
+| 2001-01-01 00:00:00 |
++---------------------+
+1 row in set
+
+--------------
+ALTER TABLE t1 MODIFY a mariadb_schema.DATE
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------------+
+| Table | Create Table                                                 |
++-------+--------------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" mariadb_schema.date DEFAULT NULL
+) |
++-------+--------------------------------------------------------------+
+1 row in set
+
+--------------
+SELECT * FROM t1
+--------------
+
++------------+
+| a          |
++------------+
+| 2001-01-01 |
++------------+
+1 row in set
+
+--------------
+ALTER TABLE t1 MODIFY a oracle_schema.DATE
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+---------------------------------------------------+
+| Table | Create Table                                      |
++-------+---------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" datetime DEFAULT NULL
+) |
++-------+---------------------------------------------------+
+1 row in set
+
+--------------
+SELECT * FROM t1
+--------------
+
++---------------------+
+| a                   |
++---------------------+
+| 2001-01-01 00:00:00 |
++---------------------+
+1 row in set
+
+--------------
+ALTER TABLE t1 CHANGE a b mariadb_schema.DATE
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------------+
+| Table | Create Table                                                 |
++-------+--------------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "b" mariadb_schema.date DEFAULT NULL
+) |
++-------+--------------------------------------------------------------+
+1 row in set
+
+--------------
+SELECT * FROM t1
+--------------
+
++------------+
+| b          |
++------------+
+| 2001-01-01 |
++------------+
+1 row in set
+
+--------------
+ALTER TABLE t1 CHANGE b a oracle_schema.DATE
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+---------------------------------------------------+
+| Table | Create Table                                      |
++-------+---------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" datetime DEFAULT NULL
+) |
++-------+---------------------------------------------------+
+1 row in set
+
+--------------
+SELECT * FROM t1
+--------------
+
++---------------------+
+| a                   |
++---------------------+
+| 2001-01-01 00:00:00 |
++---------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1064 (42000) at line 83: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'AS
+BEGIN
+  RETURN CURRENT_DATE;
+END' at line 2
+ERROR 1064 (42000) at line 89: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ') AS
+BEGIN
+  NULL;
+END' at line 1
+ERROR 1064 (42000) at line 95: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ';
+BEGIN
+  NULL;
+END' at line 2
+--------------
+CREATE FUNCTION f1() RETURN mariadb_schema.DATE AS
+BEGIN
+  RETURN CURRENT_DATE;
+END;
+--------------
+
+--------------
+CREATE PROCEDURE p1(a mariadb_schema.DATE) AS
+BEGIN
+  NULL;
+END;
+--------------
+
+--------------
+CREATE PROCEDURE p1() AS
+  a mariadb_schema.DATE;
+BEGIN
+  NULL;
+END;
+--------------
+
+Bye

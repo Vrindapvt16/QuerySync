@@ -1,0 +1,84 @@
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1064 (42000) at line 8: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'g_x NUMBER;
+  FUNCTION f RETURN NUMBER;
+END pkg_s1a' at line 2
+ERROR 1064 (42000) at line 17: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'g_pub NUMBER := 7;
+  FUNCTION f RETURN NUMBER;
+END pkg_s1b' at line 2
+ERROR 1064 (42000) at line 26: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'c_x CONSTANT NUMBER := 7;
+  FUNCTION f RETURN NUMBER;
+END pkg_s2' at line 2
+--------------
+CREATE OR REPLACE PACKAGE pkg_s1a IS
+  g_x NUMBER;
+  FUNCTION f RETURN NUMBER;
+END pkg_s1a;
+--------------
+
+--------------
+CREATE OR REPLACE PACKAGE pkg_s1b IS
+  g_pub NUMBER := 7;
+  FUNCTION f RETURN NUMBER;
+END pkg_s1b;
+--------------
+
+--------------
+CREATE OR REPLACE PACKAGE pkg_s2 IS
+  c_x CONSTANT NUMBER := 7;
+  FUNCTION f RETURN NUMBER;
+END pkg_s2;
+--------------
+
+--------------
+CREATE OR REPLACE PACKAGE pkg_s3 IS
+  FUNCTION f RETURN NUMBER;
+END pkg_s3;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT ROUTINE_NAME, ROUTINE_TYPE FROM information_schema.ROUTINES
+WHERE ROUTINE_SCHEMA = DATABASE() AND ROUTINE_NAME LIKE 'pkg_s%'
+--------------
+
++--------------+--------------+
+| ROUTINE_NAME | ROUTINE_TYPE |
++--------------+--------------+
+| pkg_s3       | PACKAGE      |
++--------------+--------------+
+1 row in set
+
+--------------
+DROP PACKAGE IF EXISTS pkg_s1a
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1305): PACKAGE sql_practice.pkg_s1a does not exist
+--------------
+DROP PACKAGE IF EXISTS pkg_s1b
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1305): PACKAGE sql_practice.pkg_s1b does not exist
+--------------
+DROP PACKAGE IF EXISTS pkg_s2
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1305): PACKAGE sql_practice.pkg_s2 does not exist
+--------------
+DROP PACKAGE IF EXISTS pkg_s3
+--------------
+
+Query OK, 0 rows affected
+
+Bye

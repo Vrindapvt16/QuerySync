@@ -1,0 +1,23 @@
+MariaDB 12.3.3, run 2026-12-05 13:36 UTC
+Errors are counted per file. Many are expected: see each topic's notes.md.
+
+type_number    type_number.sql            0 errors
+type_number    variations.sql             6 errors
+type_varchar2  type_varchar2.sql          1 errors
+type_varchar2  variations.sql             9 errors
+type_date      type_date.sql              4 errors
+type_date      variations.sql             1 errors
+variables      variables.sql              0 errors
+variables      variations.sql             6 errors
+func_to_date   func_to_date.sql          57 errors
+func_to_date   variations.sql             1 errors
+sp-anonymous   sp-anonymous.sql           1 errors
+sp-anonymous   variations.sql             1 errors
+sp-param       sp-param.sql              26 errors
+sp-param       variations.sql             3 errors
+packages       setup_employees.sql        0 errors
+packages       emp_pkg_v1.sql             0 errors
+packages       emp_pkg_state.sql          0 errors
+packages       emp_pkg_state_test.sql     1 errors
+packages       spec_variables.sql         3 errors
+packages       pkg_demo.sql               2 errors

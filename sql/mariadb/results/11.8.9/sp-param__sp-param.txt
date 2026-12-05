@@ -1,0 +1,1566 @@
+--------------
+DROP DATABASE IF EXISTS sp_param_test
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1008): Can't drop database 'sp_param_test'; database doesn't exist
+--------------
+CREATE DATABASE sp_param_test CHARACTER SET latin1 COLLATE latin1_swedish_ci
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(param CHAR) RETURN CHAR AS BEGIN RETURN param; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE FUNCTION f1
+--------------
+
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| Function | sql_mode                                                                                                                                     | Create Function                                                                                                                                      | character_set_client | collation_connection  | Database Collation |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| f1       | PIPES_AS_CONCAT,ANSI_QUOTES,IGNORE_SPACE,ORACLE,NO_KEY_OPTIONS,NO_TABLE_OPTIONS,NO_FIELD_OPTIONS,NO_AUTO_CREATE_USER,SIMULTANEOUS_ASSIGNMENT | CREATE DEFINER="root"@"localhost" FUNCTION "f1"(param CHAR) RETURN varchar(2000) CHARSET latin1 COLLATE latin1_swedish_ci
+AS BEGIN RETURN param; END | utf8mb4              | utf8mb4_uca1400_ai_ci | latin1_swedish_ci  |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+1 row in set
+
+--------------
+SELECT LENGTH(f1(REPEAT('a',2000)))
+--------------
+
++------------------------------+
+| LENGTH(f1(REPEAT('a',2000))) |
++------------------------------+
+|                         2000 |
++------------------------------+
+1 row in set
+
+--------------
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',2000)) AS a
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------+
+| Table | Create Table                                           |
++-------+--------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varchar(2000) DEFAULT NULL
+) |
++-------+--------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(param NCHAR) RETURN NCHAR AS BEGIN RETURN param; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE FUNCTION f1
+--------------
+
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| Function | sql_mode                                                                                                                                     | Create Function                                                                                                                                            | character_set_client | collation_connection  | Database Collation |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| f1       | PIPES_AS_CONCAT,ANSI_QUOTES,IGNORE_SPACE,ORACLE,NO_KEY_OPTIONS,NO_TABLE_OPTIONS,NO_FIELD_OPTIONS,NO_AUTO_CREATE_USER,SIMULTANEOUS_ASSIGNMENT | CREATE DEFINER="root"@"localhost" FUNCTION "f1"(param NCHAR) RETURN varchar(2000) CHARSET utf8mb3 COLLATE utf8mb3_uca1400_ai_ci
+AS BEGIN RETURN param; END | utf8mb4              | utf8mb4_uca1400_ai_ci | latin1_swedish_ci  |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+1 row in set
+
+--------------
+SELECT LENGTH(f1(REPEAT('a',2000)))
+--------------
+
++------------------------------+
+| LENGTH(f1(REPEAT('a',2000))) |
++------------------------------+
+|                         2000 |
++------------------------------+
+1 row in set
+
+--------------
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',2000)) AS a
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                               |
++-------+------------------------------------------------------------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_uca1400_ai_ci DEFAULT NULL
+) |
++-------+------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(param BINARY) RETURN BINARY AS BEGIN RETURN param; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE FUNCTION f1
+--------------
+
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| Function | sql_mode                                                                                                                                     | Create Function                                                                                                 | character_set_client | collation_connection  | Database Collation |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| f1       | PIPES_AS_CONCAT,ANSI_QUOTES,IGNORE_SPACE,ORACLE,NO_KEY_OPTIONS,NO_TABLE_OPTIONS,NO_FIELD_OPTIONS,NO_AUTO_CREATE_USER,SIMULTANEOUS_ASSIGNMENT | CREATE DEFINER="root"@"localhost" FUNCTION "f1"(param BINARY) RETURN varbinary(2000)
+AS BEGIN RETURN param; END | utf8mb4              | utf8mb4_uca1400_ai_ci | latin1_swedish_ci  |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+1 row in set
+
+--------------
+SELECT LENGTH(f1(REPEAT('a',2000)))
+--------------
+
++------------------------------+
+| LENGTH(f1(REPEAT('a',2000))) |
++------------------------------+
+|                         2000 |
++------------------------------+
+1 row in set
+
+--------------
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',2000)) AS a
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+----------------------------------------------------------+
+| Table | Create Table                                             |
++-------+----------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varbinary(2000) DEFAULT NULL
+) |
++-------+----------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(param VARCHAR) RETURN VARCHAR AS BEGIN RETURN param; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE FUNCTION f1
+--------------
+
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| Function | sql_mode                                                                                                                                     | Create Function                                                                                                                                         | character_set_client | collation_connection  | Database Collation |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| f1       | PIPES_AS_CONCAT,ANSI_QUOTES,IGNORE_SPACE,ORACLE,NO_KEY_OPTIONS,NO_TABLE_OPTIONS,NO_FIELD_OPTIONS,NO_AUTO_CREATE_USER,SIMULTANEOUS_ASSIGNMENT | CREATE DEFINER="root"@"localhost" FUNCTION "f1"(param VARCHAR) RETURN varchar(4000) CHARSET latin1 COLLATE latin1_swedish_ci
+AS BEGIN RETURN param; END | utf8mb4              | utf8mb4_uca1400_ai_ci | latin1_swedish_ci  |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+1 row in set
+
+--------------
+SELECT LENGTH(f1(REPEAT('a',4000)))
+--------------
+
++------------------------------+
+| LENGTH(f1(REPEAT('a',4000))) |
++------------------------------+
+|                         4000 |
++------------------------------+
+1 row in set
+
+--------------
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------+
+| Table | Create Table                                           |
++-------+--------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varchar(4000) DEFAULT NULL
+) |
++-------+--------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(param VARCHAR2) RETURN VARCHAR2 AS BEGIN RETURN param; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE FUNCTION f1
+--------------
+
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| Function | sql_mode                                                                                                                                     | Create Function                                                                                                                                          | character_set_client | collation_connection  | Database Collation |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| f1       | PIPES_AS_CONCAT,ANSI_QUOTES,IGNORE_SPACE,ORACLE,NO_KEY_OPTIONS,NO_TABLE_OPTIONS,NO_FIELD_OPTIONS,NO_AUTO_CREATE_USER,SIMULTANEOUS_ASSIGNMENT | CREATE DEFINER="root"@"localhost" FUNCTION "f1"(param VARCHAR2) RETURN varchar(4000) CHARSET latin1 COLLATE latin1_swedish_ci
+AS BEGIN RETURN param; END | utf8mb4              | utf8mb4_uca1400_ai_ci | latin1_swedish_ci  |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+1 row in set
+
+--------------
+SELECT LENGTH(f1(REPEAT('a',4000)))
+--------------
+
++------------------------------+
+| LENGTH(f1(REPEAT('a',4000))) |
++------------------------------+
+|                         4000 |
++------------------------------+
+1 row in set
+
+--------------
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------+
+| Table | Create Table                                           |
++-------+--------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varchar(4000) DEFAULT NULL
+) |
++-------+--------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(param NVARCHAR) RETURN NVARCHAR AS BEGIN RETURN param; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE FUNCTION f1
+--------------
+
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| Function | sql_mode                                                                                                                                     | Create Function                                                                                                                                               | character_set_client | collation_connection  | Database Collation |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| f1       | PIPES_AS_CONCAT,ANSI_QUOTES,IGNORE_SPACE,ORACLE,NO_KEY_OPTIONS,NO_TABLE_OPTIONS,NO_FIELD_OPTIONS,NO_AUTO_CREATE_USER,SIMULTANEOUS_ASSIGNMENT | CREATE DEFINER="root"@"localhost" FUNCTION "f1"(param NVARCHAR) RETURN varchar(4000) CHARSET utf8mb3 COLLATE utf8mb3_uca1400_ai_ci
+AS BEGIN RETURN param; END | utf8mb4              | utf8mb4_uca1400_ai_ci | latin1_swedish_ci  |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+1 row in set
+
+--------------
+SELECT LENGTH(f1(REPEAT('a',4000)))
+--------------
+
++------------------------------+
+| LENGTH(f1(REPEAT('a',4000))) |
++------------------------------+
+|                         4000 |
++------------------------------+
+1 row in set
+
+--------------
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                               |
++-------+------------------------------------------------------------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varchar(4000) CHARACTER SET utf8mb3 COLLATE utf8mb3_uca1400_ai_ci DEFAULT NULL
+) |
++-------+------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(param VARBINARY) RETURN VARBINARY AS BEGIN RETURN param; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE FUNCTION f1
+--------------
+
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| Function | sql_mode                                                                                                                                     | Create Function                                                                                                    | character_set_client | collation_connection  | Database Collation |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| f1       | PIPES_AS_CONCAT,ANSI_QUOTES,IGNORE_SPACE,ORACLE,NO_KEY_OPTIONS,NO_TABLE_OPTIONS,NO_FIELD_OPTIONS,NO_AUTO_CREATE_USER,SIMULTANEOUS_ASSIGNMENT | CREATE DEFINER="root"@"localhost" FUNCTION "f1"(param VARBINARY) RETURN varbinary(4000)
+AS BEGIN RETURN param; END | utf8mb4              | utf8mb4_uca1400_ai_ci | latin1_swedish_ci  |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+1 row in set
+
+--------------
+SELECT LENGTH(f1(REPEAT('a',4000)))
+--------------
+
++------------------------------+
+| LENGTH(f1(REPEAT('a',4000))) |
++------------------------------+
+|                         4000 |
++------------------------------+
+1 row in set
+
+--------------
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+----------------------------------------------------------+
+| Table | Create Table                                             |
++-------+----------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varbinary(4000) DEFAULT NULL
+) |
++-------+----------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(param RAW) RETURN RAW AS BEGIN RETURN param; END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE FUNCTION f1
+--------------
+
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| Function | sql_mode                                                                                                                                     | Create Function                                                                                              | character_set_client | collation_connection  | Database Collation |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+| f1       | PIPES_AS_CONCAT,ANSI_QUOTES,IGNORE_SPACE,ORACLE,NO_KEY_OPTIONS,NO_TABLE_OPTIONS,NO_FIELD_OPTIONS,NO_AUTO_CREATE_USER,SIMULTANEOUS_ASSIGNMENT | CREATE DEFINER="root"@"localhost" FUNCTION "f1"(param RAW) RETURN varbinary(4000)
+AS BEGIN RETURN param; END | utf8mb4              | utf8mb4_uca1400_ai_ci | latin1_swedish_ci  |
++----------+----------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------+----------------------+-----------------------+--------------------+
+1 row in set
+
+--------------
+SELECT LENGTH(f1(REPEAT('a',4000)))
+--------------
+
++------------------------------+
+| LENGTH(f1(REPEAT('a',4000))) |
++------------------------------+
+|                         4000 |
++------------------------------+
+1 row in set
+
+--------------
+CREATE TABLE t1 AS SELECT f1(REPEAT('a',4000)) AS a
+--------------
+
+Query OK, 1 row affected
+Records: 1  Duplicates: 0  Warnings: 0
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+----------------------------------------------------------+
+| Table | Create Table                                             |
++-------+----------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" varbinary(4000) DEFAULT NULL
+) |
++-------+----------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+set sql_mode= 'oracle,strict_trans_tables'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE p1(pinout INOUT varchar, pin IN varchar)
+AS
+BEGIN
+  pinout:=pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+call p1(@w,'0123456789')
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+declare w varchar(10);
+begin
+  call p1(w,'0123456789');
+end;
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 143: Data too long for column 'pinout' at row 0
+--------------
+declare w varchar(5);
+begin
+  call p1(w,'0123456789');
+end;
+--------------
+
+Error (Code 1406): Data too long for column 'pinout' at row 0
+Note (Code 4094): At line 4 in sp_param_test.p1
+Note (Code 4094): At line 3 in anonymous block
+--------------
+declare w varchar(20);
+begin
+  w:='aaa';
+  call p1(w,'0123456789');
+end;
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 155: Data too long for column 'pinout' at row 0
+--------------
+declare w varchar(8);
+begin
+  w:='aaa';
+  call p1(w,'0123456789');
+end;
+--------------
+
+Error (Code 1406): Data too long for column 'pinout' at row 0
+Note (Code 4094): At line 4 in sp_param_test.p1
+Note (Code 4094): At line 4 in anonymous block
+--------------
+declare str varchar(6000);
+        pout varchar(6000);
+begin
+  str:=lpad('x',6000,'y');
+  call p1(pout,str);
+  select length(pout);
+end;
+--------------
+
++--------------+
+| length(pout) |
++--------------+
+|         6000 |
++--------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 170: Data too long for column 'pinout' at row 0
+--------------
+declare str varchar(6000);
+        pout varchar(4000);
+begin
+  str:=lpad('x',6000,'y');
+  call p1(pout,str);
+  select length(pout);
+end;
+--------------
+
+Error (Code 1406): Data too long for column 'pinout' at row 0
+Note (Code 4094): At line 4 in sp_param_test.p1
+Note (Code 4094): At line 5 in anonymous block
+--------------
+declare str varchar(40000);
+        pout varchar(60000);
+begin
+  str:=lpad('x',40000,'y');
+  call p1(pout,str);
+  select length(pout);
+end;
+--------------
+
++--------------+
+| length(pout) |
++--------------+
+|        40000 |
++--------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 187: Data too long for column 'pin' at row 0
+--------------
+declare str text(80000);
+        pout text(80000);
+begin
+  str:=lpad('x',80000,'y');
+  call p1(pout,str);
+  select length(pout);
+end;
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 5 in anonymous block
+--------------
+declare str text(80000);
+        pout text(80000);
+begin
+  str:=lpad('x',60000,'y');
+  call p1(pout,str);
+  select length(pout);
+end;
+--------------
+
++--------------+
+| length(pout) |
++--------------+
+|        60000 |
++--------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+drop procedure p1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p1(pinout INOUT varchar, pin IN varchar)
+AS
+BEGIN
+  pinout:=pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p2(len INT)
+AS
+  pinout VARCHAR(10);
+  pin VARCHAR(30);
+BEGIN
+  pin:= REPEAT('x', len);
+  p1(pinout, pin);
+  SELECT LENGTH(pinout);
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(10)
+--------------
+
++----------------+
+| LENGTH(pinout) |
++----------------+
+|             10 |
++----------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(11)
+--------------
+
++----------------+
+| LENGTH(pinout) |
++----------------+
+|             10 |
++----------------+
+1 row in set
+
+Query OK, 0 rows affected, 1 warning
+
+Warning (Code 1265): Data truncated for column 'pinout' at row 0
+--------------
+DROP PROCEDURE p1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE p2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(pin VARCHAR, padlen INT) RETURN TEXT
+AS
+BEGIN
+  pin:=LPAD(pin, padlen);
+  RETURN pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p2(padlen INT) AS
+  str TEXT :='x';
+BEGIN
+  SELECT LENGTH(f1(str,padlen));
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(65535)
+--------------
+
++------------------------+
+| LENGTH(f1(str,padlen)) |
++------------------------+
+|                  65532 |
++------------------------+
+1 row in set
+
+Query OK, 0 rows affected, 1 warning
+
+Warning (Code 1265): Data truncated for column 'pin' at row 0
+--------------
+CALL p2(65536)
+--------------
+
++------------------------+
+| LENGTH(f1(str,padlen)) |
++------------------------+
+|                  65532 |
++------------------------+
+1 row in set
+
+Query OK, 0 rows affected, 1 warning
+
+Warning (Code 1265): Data truncated for column 'pin' at row 0
+--------------
+DROP PROCEDURE p2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode='ORACLE,STRICT_TRANS_TABLES'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p1(pinout INOUT VARCHAR CHARACTER SET utf8mb3,
+                    pin IN VARCHAR CHARACTER SET utf8mb3)
+AS
+BEGIN
+  pinout:=pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p2(padlen INT) AS
+  str VARCHAR(40000) CHARACTER SET latin1;
+  pout VARCHAR(60000) CHARACTER SET latin1;
+BEGIN
+  str:=lpad('x',padlen,'y');
+  p1(pout,str);
+  SELECT length(pout);
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(21844)
+--------------
+
++--------------+
+| length(pout) |
++--------------+
+|        21844 |
++--------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 288: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 290: Data too long for column 'pin' at row 0
+--------------
+CALL p2(21845)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 7 in sp_param_test.p2
+--------------
+CALL p2(21846)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 7 in sp_param_test.p2
+--------------
+DROP PROCEDURE p2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE p1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode='ORACLE,STRICT_TRANS_TABLES'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p1(pinout INOUT VARCHAR CHARACTER SET utf8mb3,
+                    pin IN VARCHAR CHARACTER SET utf8mb3)
+AS
+BEGIN
+  pinout:=pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p2(padlen INT) AS
+  str TEXT CHARACTER SET utf8mb3;
+  pout TEXT CHARACTER SET utf8mb3;
+BEGIN
+  str:=lpad('x',padlen,'y');
+  p1(pout,str);
+  SELECT length(pout);
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(21844)
+--------------
+
++--------------+
+| length(pout) |
++--------------+
+|        21844 |
++--------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 320: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 322: Data too long for column 'pin' at row 0
+--------------
+CALL p2(21845)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 7 in sp_param_test.p2
+--------------
+CALL p2(21846)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 7 in sp_param_test.p2
+--------------
+DROP PROCEDURE p2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE p1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode='ORACLE,STRICT_TRANS_TABLES'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(pin VARCHAR CHARACTER SET latin1, padlen INT) RETURN TEXT
+AS
+BEGIN
+  pin:=LPAD(pin, padlen);
+  RETURN pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p2(padlen INT) AS
+  str TEXT CHARACTER SET latin1 :='x';
+BEGIN
+  SELECT LENGTH(f1(str,padlen));
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(65532)
+--------------
+
++------------------------+
+| LENGTH(f1(str,padlen)) |
++------------------------+
+|                  65532 |
++------------------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 349: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 351: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 353: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 355: Data too long for column 'pin' at row 0
+--------------
+CALL p2(65533)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+CALL p2(65534)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+CALL p2(65535)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+CALL p2(65536)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+DROP PROCEDURE p2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode='ORACLE,STRICT_TRANS_TABLES'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(pin VARCHAR CHARACTER SET utf8mb3, padlen INT) RETURN TEXT
+AS
+BEGIN
+  pin:=LPAD(pin, padlen);
+  RETURN pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p2(padlen INT) AS
+  str TEXT CHARACTER SET utf8mb3 := 'x';
+BEGIN
+  SELECT LENGTH(f1(str,padlen));
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(21844)
+--------------
+
++------------------------+
+| LENGTH(f1(str,padlen)) |
++------------------------+
+|                  21844 |
++------------------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 382: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 384: Data too long for column 'pin' at row 0
+--------------
+CALL p2(21845)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+CALL p2(21846)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+DROP PROCEDURE p2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode='ORACLE,STRICT_TRANS_TABLES'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(pin VARCHAR CHARACTER SET utf8mb3, padlen INT) RETURN TEXT
+AS
+BEGIN
+  pin:=LPAD(pin, padlen);
+  RETURN pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p2(padlen INT) AS
+  str TEXT CHARACTER SET latin1 := 'x';
+BEGIN
+  SELECT LENGTH(f1(str,padlen));
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(21844)
+--------------
+
++------------------------+
+| LENGTH(f1(str,padlen)) |
++------------------------+
+|                  21844 |
++------------------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 411: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 413: Data too long for column 'pin' at row 0
+--------------
+CALL p2(21845)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+CALL p2(21846)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+DROP PROCEDURE p2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode='ORACLE,STRICT_TRANS_TABLES'
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION f1(pin VARCHAR CHARACTER SET latin1, padlen INT) RETURN TEXT
+AS
+BEGIN
+  pin:=LPAD(pin, padlen);
+  RETURN pin;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE p2(padlen INT) AS
+  str TEXT CHARACTER SET utf8mb3 := 'x';
+BEGIN
+  SELECT LENGTH(f1(str,padlen));
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL p2(65532)
+--------------
+
++------------------------+
+| LENGTH(f1(str,padlen)) |
++------------------------+
+|                  65532 |
++------------------------+
+1 row in set
+
+Query OK, 0 rows affected
+
+ERROR 1406 (22001) at line 440: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 442: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 444: Data too long for column 'pin' at row 0
+ERROR 1406 (22001) at line 446: Data too long for column 'pin' at row 0
+--------------
+CALL p2(65533)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+CALL p2(65534)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+CALL p2(65535)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+CALL p2(65536)
+--------------
+
+Error (Code 1406): Data too long for column 'pin' at row 0
+Note (Code 4094): At line 4 in sp_param_test.f1
+Note (Code 4094): At line 5 in sp_param_test.p2
+--------------
+DROP PROCEDURE p2
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION f1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+ALTER DATABASE sp_param_test CHARACTER SET utf8mb4 COLLATE utf8mb4_uca1400_ai_ci
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE FUNCTION example_func(
+  p_in1 IN VARCHAR(255),
+  p_in2 IN NOCOPY VARCHAR(255),
+  p_out1 OUT INT,
+  p_out2 OUT NOCOPY INT,
+  p_in_out1 IN OUT VARCHAR(255),
+  p_in_out2 IN OUT NOCOPY VARCHAR(255),
+  p_in_out3 INOUT NUMBER,
+  p_in_out4 INOUT NOCOPY NUMBER) RETURN NUMBER AS
+BEGIN
+  RETURN 0;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP FUNCTION example_func
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE OR REPLACE PROCEDURE example_proc(
+  p_in1 IN VARCHAR(255),
+  p_in2 IN NOCOPY VARCHAR(255),
+  p_out1 OUT INT,
+  p_out2 OUT NOCOPY INT,
+  p_in_out1 IN OUT VARCHAR(255),
+  p_in_out2 IN OUT NOCOPY VARCHAR(255),
+  p_in_out3 INOUT NUMBER,
+  p_in_out4 INOUT NOCOPY NUMBER) AS
+BEGIN
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE example_proc
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET sql_mode=''
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 4161 (HY000) at line 515: Unknown data type: 'p_in'
+ERROR 4161 (HY000) at line 526: Unknown data type: 'p_out'
+ERROR 4161 (HY000) at line 537: Unknown data type: 'p_inout'
+ERROR 4161 (HY000) at line 548: Unknown data type: 'p_in'
+ERROR 4161 (HY000) at line 558: Unknown data type: 'p_out'
+ERROR 4161 (HY000) at line 568: Unknown data type: 'p_inout'
+--------------
+CREATE OR REPLACE FUNCTION example_func(IN NOCOPY p_in INT) RETURNS INT
+BEGIN
+  RETURN 0;
+END;
+--------------
+
+--------------
+CREATE OR REPLACE FUNCTION example_func(OUT NOCOPY p_out INT) RETURNS INT
+BEGIN
+  RETURN 0;
+END;
+--------------
+
+--------------
+CREATE OR REPLACE FUNCTION example_func(INOUT NOCOPY p_inout INT) RETURNS INT
+BEGIN
+  RETURN 0;
+END;
+--------------
+
+--------------
+CREATE OR REPLACE PROCEDURE example_proc(IN NOCOPY p_in INT)
+BEGIN
+END;
+--------------
+
+--------------
+CREATE OR REPLACE PROCEDURE example_proc(OUT NOCOPY p_out INT)
+BEGIN
+END;
+--------------
+
+--------------
+CREATE OR REPLACE PROCEDURE example_proc(INOUT NOCOPY p_inout INT)
+BEGIN
+END;
+--------------
+
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE nocopy (a INT)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP TABLE nocopy
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (nocopy int)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT nocopy AS nocopy FROM t1 AS nocopy
+--------------
+
+Empty set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE nocopy (nocopy INT)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TRIGGER nocopy AFTER INSERT ON nocopy FOR EACH ROW BEGIN END
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP TRIGGER nocopy
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DROP TABLE nocopy
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+PREPARE nocopy FROM 'select 1'
+--------------
+
+Query OK, 0 rows affected
+Statement prepared
+
+--------------
+EXECUTE nocopy
+--------------
+
++---+
+| 1 |
++---+
+| 1 |
++---+
+1 row in set
+
+--------------
+DEALLOCATE PREPARE nocopy
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION nocopy (nocopy INT) RETURN INT AS
+BEGIN
+  RETURN nocopy;
+END;
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1585): This function 'nocopy' has the same name as a native function
+--------------
+SELECT nocopy(1)
+--------------
+
++-----------+
+| nocopy(1) |
++-----------+
+|         1 |
++-----------+
+1 row in set, 1 warning
+
+Note (Code 1585): This function 'nocopy' has the same name as a native function
+--------------
+DROP FUNCTION nocopy
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE FUNCTION nocopy (nocopy nocopy INT) RETURN INT AS
+BEGIN
+  RETURN nocopy;
+END;
+--------------
+
+Query OK, 0 rows affected, 1 warning
+
+Note (Code 1585): This function 'nocopy' has the same name as a native function
+--------------
+SELECT nocopy(1)
+--------------
+
++-----------+
+| nocopy(1) |
++-----------+
+|         1 |
++-----------+
+1 row in set, 1 warning
+
+Note (Code 1585): This function 'nocopy' has the same name as a native function
+--------------
+DROP FUNCTION nocopy
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE nocopy (nocopy INT) AS
+BEGIN
+  SELECT nocopy;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL nocopy(1)
+--------------
+
++--------+
+| nocopy |
++--------+
+|      1 |
++--------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE nocopy
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE PROCEDURE nocopy (nocopy nocopy INT) AS
+BEGIN
+  SELECT nocopy;
+END;
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CALL nocopy(1)
+--------------
+
++--------+
+| nocopy |
++--------+
+|      1 |
++--------+
+1 row in set
+
+Query OK, 0 rows affected
+
+--------------
+DROP PROCEDURE nocopy
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+DECLARE
+  nocopy INT := 1;
+BEGIN
+<<nocopy>>
+  WHILE 1
+  LOOP
+    SELECT nocopy;
+    LEAVE nocopy;
+  END LOOP;
+END;
+--------------
+
++--------+
+| nocopy |
++--------+
+|      1 |
++--------+
+1 row in set
+
+Query OK, 0 rows affected
+
+Bye

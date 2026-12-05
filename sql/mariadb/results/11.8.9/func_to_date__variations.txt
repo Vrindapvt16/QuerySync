@@ -1,0 +1,44 @@
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET timestamp=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1305 (42000) at line 8: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 12: FUNCTION sql_practice.TO_DATE does not exist
+ERROR 1305 (42000) at line 15: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_CHAR(TO_DATE('14:30:25','HH24:MI:SS'),'YYYY-MM-DD HH24:MI:SS') AS d1 FROM dual
+--------------
+
+--------------
+SELECT TO_CHAR(TO_DATE('Oct','MON'),'YYYY-MM-DD') AS d2 FROM dual
+--------------
+
+--------------
+SELECT TO_DATE('2025-02-30','YYYY-MM-DD') AS d3 FROM dual
+--------------
+
+--------------
+SHOW WARNINGS
+--------------
+
++-------+------+----------------------------------------------+
+| Level | Code | Message                                      |
++-------+------+----------------------------------------------+
+| Error | 1305 | FUNCTION sql_practice.TO_DATE does not exist |
++-------+------+----------------------------------------------+
+1 row in set
+
+ERROR 1305 (42000) at line 19: FUNCTION sql_practice.TO_DATE does not exist
+--------------
+SELECT TO_CHAR(TO_DATE('26-OCT-25'),'YYYY-MM-DD') AS s1 FROM dual
+--------------
+
+Bye

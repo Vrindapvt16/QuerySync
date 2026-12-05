@@ -1,0 +1,161 @@
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a NUMBER(10))
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------+
+| Table | Create Table                                           |
++-------+--------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" decimal(10,0) DEFAULT NULL
+) |
++-------+--------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a NUMBER(38))
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------+
+| Table | Create Table                                           |
++-------+--------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" decimal(38,0) DEFAULT NULL
+) |
++-------+--------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE TABLE t1 (a NUMBER(39))
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
++-------+--------------------------------------------------------+
+| Table | Create Table                                           |
++-------+--------------------------------------------------------+
+| t1    | CREATE TABLE "t1" (
+  "a" decimal(39,0) DEFAULT NULL
+) |
++-------+--------------------------------------------------------+
+1 row in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+ERROR 1064 (42000) at line 21: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '-2))' at line 1
+ERROR 1146 (42S02) at line 22: Table 'sql_practice.t1' doesn't exist
+ERROR 1051 (42S02) at line 23: Unknown table 'sql_practice.t1'
+ERROR 1064 (42000) at line 26: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '*,2))' at line 1
+ERROR 1146 (42S02) at line 27: Table 'sql_practice.t1' doesn't exist
+ERROR 1051 (42S02) at line 28: Unknown table 'sql_practice.t1'
+--------------
+CREATE TABLE t1 (a NUMBER(5,-2))
+--------------
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
+--------------
+DROP TABLE t1
+--------------
+
+--------------
+CREATE TABLE t1 (a NUMBER(*,2))
+--------------
+
+--------------
+SHOW CREATE TABLE t1
+--------------
+
+--------------
+DROP TABLE t1
+--------------
+
+--------------
+CREATE TABLE t1 (a NUMBER)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+INSERT INTO t1 VALUES (0.1), (0.2)
+--------------
+
+Query OK, 2 rows affected
+Records: 2  Duplicates: 0  Warnings: 0
+
+--------------
+SELECT SUM(a) = 0.3 FROM t1
+--------------
+
++--------------+
+| SUM(a) = 0.3 |
++--------------+
+|            0 |
++--------------+
+1 row in set
+
+--------------
+INSERT INTO t1 VALUES (12345678901234567890123)
+--------------
+
+Query OK, 1 row affected
+
+--------------
+SELECT a FROM t1
+--------------
+
++-----------------------+
+| a                     |
++-----------------------+
+|                   0.1 |
+|                   0.2 |
+| 1.2345678901234568e22 |
++-----------------------+
+3 rows in set
+
+--------------
+DROP TABLE t1
+--------------
+
+Query OK, 0 rows affected
+
+Bye

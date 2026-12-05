@@ -1,0 +1,63 @@
+--------------
+SET sql_mode=ORACLE
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SET timestamp=DEFAULT
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+SELECT TO_CHAR(TO_DATE('14:30:25','HH24:MI:SS'),'YYYY-MM-DD HH24:MI:SS') AS d1 FROM dual
+--------------
+
++---------------------+
+| d1                  |
++---------------------+
+| 2026-12-05 14:30:25 |
++---------------------+
+1 row in set
+
+--------------
+SELECT TO_CHAR(TO_DATE('Oct','MON'),'YYYY-MM-DD') AS d2 FROM dual
+--------------
+
++------------+
+| d2         |
++------------+
+| 2026-10-05 |
++------------+
+1 row in set
+
+--------------
+SELECT TO_DATE('2025-02-30','YYYY-MM-DD') AS d3 FROM dual
+--------------
+
++------+
+| d3   |
++------+
+| NULL |
++------+
+1 row in set, 1 warning
+
+Warning (Code 1411): Incorrect datetime value: '2025-02-30' for function to_date
+--------------
+SHOW WARNINGS
+--------------
+
++---------+------+-------------------------------------------------------------+
+| Level   | Code | Message                                                     |
++---------+------+-------------------------------------------------------------+
+| Warning | 1411 | Incorrect datetime value: '2025-02-30' for function to_date |
++---------+------+-------------------------------------------------------------+
+1 row in set
+
+ERROR 1064 (42000) at line 19: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '),'YYYY-MM-DD') AS s1 FROM dual' at line 1
+--------------
+SELECT TO_CHAR(TO_DATE('26-OCT-25'),'YYYY-MM-DD') AS s1 FROM dual
+--------------
+
+Bye

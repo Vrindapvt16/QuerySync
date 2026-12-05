@@ -1,0 +1,6 @@
+ERROR 1109 (42S02) at line 1: Unknown table 'emp_pkg' in SELECT
+--------------
+SELECT emp_pkg.g_calls AS x
+--------------
+
+Bye
