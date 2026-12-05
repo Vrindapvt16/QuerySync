@@ -52,13 +52,13 @@
 -- HR.LOCATIONS table has a foreign key to this table.
 
 CREATE TABLE regions
-    ( region_id      NUMBER 
+    ( region_id      NUMBER(10)   -- plain NUMBER would become DOUBLE
        NOT NULL 
     , region_name    VARCHAR2(25) 
     );
 
-CREATE UNIQUE INDEX reg_id_pk
-ON regions (region_id);
+-- CREATE UNIQUE INDEX reg_id_pk removed: the PRIMARY KEY below creates this index,
+-- and MariaDB would keep both (duplicate index).
 
 ALTER TABLE regions
 ADD ( CONSTRAINT reg_id_pk
@@ -74,7 +74,7 @@ CREATE TABLE countries
     ( country_id      CHAR(2) 
        NOT NULL 
     , country_name    VARCHAR2(60) 
-    , region_id       NUMBER 
+    , region_id       NUMBER(10)   -- same type as regions.region_id
     , CONSTRAINT     country_c_id_pk 
         	     PRIMARY KEY (country_id) 
     ) 
@@ -100,8 +100,8 @@ CREATE TABLE locations
     , country_id     CHAR(2)
     ) ;
 
-CREATE UNIQUE INDEX loc_id_pk
-ON locations (location_id) ;
+-- CREATE UNIQUE INDEX loc_id_pk removed: the PRIMARY KEY below creates this index,
+-- and MariaDB would keep both (duplicate index).
 
 ALTER TABLE locations
 ADD ( CONSTRAINT loc_id_pk
@@ -133,8 +133,8 @@ CREATE TABLE departments
     , location_id      NUMBER(4)
     ) ;
 
-CREATE UNIQUE INDEX dept_id_pk
-ON departments (department_id) ;
+-- CREATE UNIQUE INDEX dept_id_pk removed: the PRIMARY KEY below creates this index,
+-- and MariaDB would keep both (duplicate index).
 
 ALTER TABLE departments
 ADD ( CONSTRAINT dept_id_pk
@@ -166,8 +166,8 @@ CREATE TABLE jobs
     , max_salary     NUMBER(6)
     ) ;
 
-CREATE UNIQUE INDEX job_id_pk 
-ON jobs (job_id) ;
+-- CREATE UNIQUE INDEX job_id_pk removed: the PRIMARY KEY below creates this index,
+-- and MariaDB would keep both (duplicate index).
 
 ALTER TABLE jobs
 ADD ( CONSTRAINT job_id_pk
@@ -201,8 +201,8 @@ CREATE TABLE employees
                      UNIQUE (email)
     ) ;
 
-CREATE UNIQUE INDEX emp_emp_id_pk
-ON employees (employee_id) ;
+-- CREATE UNIQUE INDEX emp_emp_id_pk removed: the PRIMARY KEY below creates this index,
+-- and MariaDB would keep both (duplicate index).
 
 
 ALTER TABLE employees ADD CONSTRAINT emp_emp_id_pk PRIMARY KEY (employee_id);
@@ -246,8 +246,8 @@ CREATE TABLE job_history
                     CHECK (end_date > start_date)
     ) ;
 
-CREATE UNIQUE INDEX jhist_emp_id_st_date_pk 
-ON job_history (employee_id, start_date) ;
+-- CREATE UNIQUE INDEX jhist_emp_id_st_date_pk removed: the PRIMARY KEY below creates this index,
+-- and MariaDB would keep both (duplicate index).
 
 ALTER TABLE job_history
 ADD ( CONSTRAINT jhist_emp_id_st_date_pk

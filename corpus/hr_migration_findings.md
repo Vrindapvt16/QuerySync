@@ -1,7 +1,7 @@
 # HR schema migration: Oracle to MariaDB (sql_mode=ORACLE)
 
 Project area 18, Oracle compatibility and incremental migration.
-Last updated: 2026-11-15.
+Last updated: 2026-12-05.
 
 ## How to read this file
 
@@ -11,7 +11,7 @@ Last updated: 2026-11-15.
 
 ## Result in one paragraph
 
-The three HR scripts (`hr_create.sql`, `hr_populate.sql`, `hr_code.sql`) now load into MariaDB with 0 errors. The row counts match Oracle's (5, 25, 27, 23, 107, 19, 10), and the history trigger really writes a row. Getting there needed changes in every file. Most of them were not PL/SQL: SQL*Plus commands, table options, and a few missing features. Two results are worth remembering. First, some things change silently without any error (`NUMBER` becomes `double`, a duplicate index appears). Second, a script that loads with 0 errors can still be wrong, because stored code is only checked when it runs.
+The three HR scripts (`hr_create.sql`, `hr_populate.sql`, `hr_code.sql`) now load into MariaDB with 0 errors. The row counts match Oracle's (5, 25, 27, 23, 107, 19, 10), and the history trigger really writes a row. Getting there needed changes in every file. Most of them were not PL/SQL: SQL*Plus commands, table options, and a few missing features. Two results are worth remembering. First, some things change silently without any error (`NUMBER` becomes `double`, a duplicate index appears). Second, a script that loads with 0 errors can still be wrong, because stored code is only checked when it runs: `secure_dml` loaded cleanly, but its `RAISE_APPLICATION_ERROR` call fails with error 1305 as soon as it runs (finding 19).
 
 ## Environment
 
@@ -115,14 +115,14 @@ The original script was not counted (step 0). Its errors were mostly misleading,
 **9. A duplicate index**
 - Oracle: `CREATE UNIQUE INDEX x` followed by `ADD CONSTRAINT x PRIMARY KEY` on the same column gives one index.
 - MariaDB: two identical unique indexes (`PRIMARY` and the one you created). Seen on `regions`, `employees` and `job_history`.
-- Fix: delete the standalone `CREATE UNIQUE INDEX` lines for primary keys. Not yet done, so the migrated script still creates them.
+- Fix: delete the standalone `CREATE UNIQUE INDEX` lines for primary keys. Done on 2026-12-05 for all 6 tables (regions, locations, departments, jobs, employees, job_history); a reload showed only `PRIMARY` on each key.
 - Evidence: `SHOW INDEX FROM regions`, and `SHOW CREATE TABLE` for the other two.
 
 ### Things that change type
 
 **10. Data types**
 - `NUMBER(p,s)` becomes `decimal(p,s)`. For example `NUMBER(6)` becomes `decimal(6,0)`.
-- `NUMBER` with no size becomes `double`, which is floating point. `regions.region_id` is a `double` primary key. Oracle's `NUMBER` is exact, so this is a silent change. Give the column an explicit size.
+- `NUMBER` with no size becomes `double`, which is floating point. `regions.region_id` was a `double` primary key. Oracle's `NUMBER` is exact, so this is a silent change. Fixed on 2026-12-05: `region_id` is `NUMBER(10)` in `regions` and `countries`, which MariaDB stores as `decimal(10,0)` (confirmed after a reload).
 - `DATE` becomes `datetime`, so it keeps a time part. Hire dates show `00:00:00`. That matches Oracle, where `DATE` also holds a time.
 - `VARCHAR2(n)` becomes `varchar(n)`, and `CHAR(n)` is accepted.
 - Evidence: `SHOW CREATE TABLE`, `DESCRIBE job_history`.
@@ -193,16 +193,17 @@ Errors: 2 in step 1, 3 in step 2 (a missing word), 0 afterwards.
 **18. `ALTER TRIGGER ... DISABLE`**
 - Oracle: `secure_employees` is created and immediately disabled, so it never blocks anything.
 - MariaDB: error 1064. There is no equivalent statement.
-- Result: the three MariaDB triggers are active. They call `secure_dml`, which should block changes to `employees` outside 08:00 to 18:00 and at weekends.
-- Not yet tested: the blocked update. Not yet confirmed: that Oracle shows the trigger as `DISABLED`.
-- Open question for the teacher: should a faithful migration leave these triggers out, or find a way to disable them?
-- Nearest equivalent: drop the three triggers.
+- Confirmed in Oracle (2026-12-05): `dba_triggers` shows `SECURE_EMPLOYEES`, `BEFORE STATEMENT`, `INSERT OR UPDATE OR DELETE`, status `DISABLED`.
+- Confirmed in MariaDB (2026-12-05, a Saturday): with the three triggers active, `UPDATE employees SET salary = salary WHERE employee_id = 104` failed, so MariaDB blocked a change that Oracle allows.
+- Fix: the three triggers are no longer created. They stay in `hr_code.sql` as a comment with the reason. This matches Oracle, where the trigger exists but never fires.
 
 **19. `RAISE_APPLICATION_ERROR` loads without an error**
 - Oracle: `secure_dml` calls `RAISE_APPLICATION_ERROR(-20205, '...')` outside office hours.
 - MariaDB: `hr_code.sql` loaded with no error and no edit to that line. The procedure only runs the call when the time check fails, and MariaDB does not check it until then. During office hours `secure_dml` ran silently.
-- This means "loads with 0 errors" does not prove the code works. The call has not run yet, so whether it works is still open.
-- Candidate replacement, not yet tried here: `SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '...'`.
+- This means "loads with 0 errors" does not prove the code works.
+- Confirmed (2026-12-05, a Saturday): when the check fails, MariaDB raises `ERROR 1305: PROCEDURE hr_test.RAISE_APPLICATION_ERROR does not exist` instead of Oracle's -20205 and its message. Oracle mode has no `RAISE_APPLICATION_ERROR`.
+- Fix: `SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO = 20205, MESSAGE_TEXT = '...'`. After a reload, `CALL secure_dml()` gave `ERROR 20205 (45000): You may only make changes during normal office hours`.
+- Related: `TO_CHAR(SYSDATE, 'DY')` returns `Sat`, Oracle returns `SAT`. `IN ('SAT', 'SUN')` matched only because the connection collation (`utf8mb4_uca1400_ai_ci`) ignores case; `BINARY 'Sat' IN ('SAT','SUN')` is 0. The check now uses `UPPER(...)`.
 
 **20. What works in procedures and triggers**
 - `CREATE OR REPLACE PROCEDURE ... IS ... END name;` loads.
@@ -210,7 +211,7 @@ Errors: 2 in step 1, 3 in step 2 (a missing word), 0 afterwards.
 - `:old.column` and `sysdate` inside a trigger work.
 - `TO_CHAR(SYSDATE, 'HH24:MI')` and `TO_CHAR(SYSDATE, 'DY')` work. The day name comes back as `Wed` or `Sun`, not upper case.
 - The trigger `update_job_history` fires and writes a history row. Updating `department_id` of employee 104 took `job_history` from 10 rows to 11. After a rollback it was back to 10.
-- `AFTER UPDATE OF job_id, department_id` loads without an error. Whether the column list limits when the trigger fires has not been tested.
+- `AFTER UPDATE OF job_id, department_id` works (2026-12-05): changing `phone_number` of employee 104 left `job_history` at 10 rows; changing `department_id` took it to 11 (rolled back).
 
 ---
 
@@ -224,10 +225,8 @@ Errors: 2 in step 1, 3 in step 2 (a missing word), 0 afterwards.
 
 ## Still to do
 
-- Run the blocked-update test in MariaDB (finding 18 and 19) and write down the exact error.
-- Test whether the `UPDATE OF` column list limits the trigger (update `phone_number` and see whether `job_history` grows), in both databases.
-- Confirm that `SECURE_EMPLOYEES` is `DISABLED` in Oracle (`user_triggers`).
+- Done 2026-12-05: blocked-update test (findings 18, 19), `UPDATE OF` test in MariaDB, `SECURE_EMPLOYEES` status in Oracle. Not done: the `UPDATE OF` test in Oracle.
 - Compare the same tests in Oracle and MariaDB side by side.
 - Check that the three logs in `logs/final` are empty (`prereq_create`, `prereq_populate`, and the code log).
-- Optional: remove the duplicate indexes, convert the 42 comments, find the cause of finding 7.
+- Optional: convert the 42 comments, find the cause of finding 7.
 - Open: one warning appeared on the seven `CREATE TABLE` statements in an early clean run and could not be reproduced.

@@ -60,51 +60,29 @@ DELIMITER /
 CREATE OR REPLACE PROCEDURE secure_dml
 IS
 BEGIN
+  -- MariaDB returns 'Sat', not 'SAT': UPPER keeps the check independent of the collation.
   IF TO_CHAR (SYSDATE, 'HH24:MI') NOT BETWEEN '08:00' AND '18:00'
-        OR TO_CHAR (SYSDATE, 'DY') IN ('SAT', 'SUN') THEN
-	RAISE_APPLICATION_ERROR (-20205, 
-		'You may only make changes during normal office hours');
+        OR UPPER(TO_CHAR (SYSDATE, 'DY')) IN ('SAT', 'SUN') THEN
+    -- RAISE_APPLICATION_ERROR does not exist in MariaDB (error 1305 at run time,
+    -- although the procedure loads without an error). SIGNAL is the replacement.
+    SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO = 20205,
+      MESSAGE_TEXT = 'You may only make changes during normal office hours';
   END IF;
 END secure_dml;
 /
 
 
 
-CREATE OR REPLACE TRIGGER secure_employees_ins
-  BEFORE INSERT ON employees
-  FOR EACH ROW
-BEGIN
-  secure_dml;
-END;
-/
-
-CREATE OR REPLACE TRIGGER secure_employees_upd
-  BEFORE UPDATE ON employees
-  FOR EACH ROW
-BEGIN
-  secure_dml;
-END;
-/
-
-
-CREATE OR REPLACE TRIGGER secure_employees_del
-  BEFORE DELETE ON employees
-  FOR EACH ROW
-BEGIN
-  secure_dml;
-END;
-/
-
-
--- CREATE OR REPLACE TRIGGER secure_employees
---   BEFORE INSERT OR UPDATE OR DELETE ON employees
--- BEGIN
---   secure_dml;
--- END secure_employees;
--- /
-
--- I removed this bc maria db doesn't have an equivalent 
--- ALTER TRIGGER secure_employees DISABLE  (no MariaDB equivalent, removed)
+-- Oracle creates the statement trigger secure_employees and disables it right away
+-- (ALTER TRIGGER secure_employees DISABLE; status DISABLED in dba_triggers), so it
+-- never blocks anything. MariaDB has no statement-level triggers, no
+-- INSERT OR UPDATE OR DELETE in one trigger, and no way to disable a trigger.
+-- To keep Oracle's behaviour, the triggers are not created. The MariaDB
+-- equivalent, if it is ever needed, is one row trigger per event:
+--
+-- CREATE OR REPLACE TRIGGER secure_employees_ins BEFORE INSERT ON employees
+--   FOR EACH ROW BEGIN secure_dml; END;
+-- (and the same for BEFORE UPDATE and BEFORE DELETE)
 
 -- **************************************************************************
 -- procedure to add a row to the JOB_HISTORY table and row trigger 
