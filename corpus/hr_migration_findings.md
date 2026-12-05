@@ -186,6 +186,7 @@ Errors: 2 in step 1, 3 in step 2 (a missing word), 0 afterwards.
   - without `FOR EACH ROW`: fails
   - with `FOR EACH ROW`, one event: works
   - with `FOR EACH ROW`, `INSERT OR UPDATE` in one trigger: fails
+  - Evidence: `logs/code/trigger_tests_at_prompt.txt` (the terminal session).
 - Fix: three triggers, one per event, each `FOR EACH ROW`, each with its own name (`secure_employees_ins`, `_upd`, `_del`).
 - Mistakes I made on the way: leaving out `ON employees`, and giving all three triggers the same name. With `CREATE OR REPLACE` the same name would silently replace the earlier ones.
 - Difference in behaviour (reasoning, not tested): the Oracle trigger runs once per statement and the MariaDB ones once per row.

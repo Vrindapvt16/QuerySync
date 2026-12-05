@@ -184,7 +184,7 @@ sql/mariadb/results/<version>/      saved output of run_all.sh for 11.8.9 and 12
 sql/mariadb/human_resources_migrated/   HR schema, ported to MariaDB
 sql/oracle/human_resources/         HR schema, Oracle original (Oracle's license)
 sql/future_topics/                  Oracle-only notes for exceptions, sequences, triggers (MariaDB not run yet)
-corpus/                             HR migration diary and summary
+corpus/                             HR migration diary and sources
 logs/                               error logs of each HR migration step
 docker-compose.yml, .env.example    database setup
 ```
