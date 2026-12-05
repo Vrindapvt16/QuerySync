@@ -1,185 +1,154 @@
-# QuerySync
+# QuerySync: Area 18, [Oracle Compatibility and Incremental Migration](https://mariadb.org/bachelor_hackathon_2026-09/)
 
-A project for Area 18, **Oracle Compatibility and Incremental Migration**, for the [MariaDB Student Database Projects 2026-09](https://mariadb.org/bachelor_hackathon_2026-09/).
+QuerySync checks how well MariaDB's `sql_mode=ORACLE` runs real Oracle SQL and PL/SQL. We did two things:
 
-QuerySync investigates how much real Oracle PL/SQL can run on MariaDB using `sql_mode=ORACLE`, with Oracle Database Free as the reference environment.
+1. **Topic tests.** We re-ran tests from MariaDB's own `mysql-test/suite/compat/oracle` suite, added variations of our own, and compared each result with a real Oracle database.
+2. **A real migration.** We ported Oracle's HR sample schema (tables, data, triggers, procedures) to MariaDB in Oracle mode and recorded every change it needed.
 
-**Status:** Work in progress.
+Developed against MariaDB 11.8.9 and 12.3.3, compared with Oracle AI Database 26ai Free 23.26.3.
 
-## Requirements
+## What we found
 
-- Docker Desktop (Windows users must have WSL2 enabled).
-- Git.
-- VS Code or another text editor (recommended).
+The most important differences give a different result **without any error**:
 
-## Setup
+- `''` stays an empty string in MariaDB; Oracle makes it NULL.
+- Plain `NUMBER` becomes `DOUBLE`: a 23-digit value keeps about 17 digits.
+- A local variable named like a column wins inside a query (`WHERE salary = 999` matched 2 rows, Oracle 0).
+- `TO_DATE` fills missing date parts with today's date, and an impossible date gives NULL instead of an error.
+- Routine arguments are cut to 2000 / 4000 characters with only a warning, even from a `VARCHAR(5000)` variable.
 
-### 1. Clone the repository
+Some common Oracle syntax is rejected outright: `NUMBER(5,-2)`, `NUMBER(*,2)`, `NVARCHAR2`, `VARCHAR2(n CHAR)`, and variables or constants in a package spec.
 
-```bat
+**Our most useful lesson: a script that loads with 0 errors can still be wrong,** because MariaDB only checks stored code when it runs, not when it is created. Always run what you migrated.
+
+The HR schema now loads with 0 errors and every row count matches Oracle, but only after changes in every file. Full results: [FINDINGS.md](FINDINGS.md) (one table per topic) and [corpus/hr_migration_findings.md](corpus/hr_migration_findings.md) (HR migration).
+
+**How to read the results:** *Confirmed* = seen in a run. *Not tested* = documentation or reasoning only. **silent** = no error (at most a warning). Jira checks were quick keyword searches, so we write "no ticket found", never "not reported".
+
+## What we migrated and why
+
+- **Real code, not toy examples.** Oracle's HR sample schema (7 tables, 107 employees, sequences, a view, triggers and procedures) is public, well known, and uses the everyday PL/SQL a real application has. The Oracle original stays untouched; every change is made in a copy and explained in the migration diary.
+- **The tests MariaDB's developers wrote.** The `compat/oracle` suite shows what MariaDB intends Oracle mode to do. Re-running it, then pushing at the edges with our own variations and checking each case on a real Oracle database, shows where the intent and Oracle's actual behaviour part ways.
+- **Why MariaDB:** `sql_mode=ORACLE` is built into the server, so Oracle code can move one procedure at a time onto a database that also runs everything else, with no translation layer in between. Our results show which parts move unchanged and which need a fix first.
+
+## What you need
+
+- [Docker](https://docs.docker.com/get-docker/) with Docker Compose
+- Git
+
+Everything else runs inside the containers, so the steps are the same on any system.
+
+## 1. Set up
+
+```
 git clone https://github.com/Vrindapvt16/QuerySync.git
 cd QuerySync
 ```
 
-### 2. Configure environment variables
+Copy `.env.example` to `.env` and choose your own passwords (8+ characters, a capital letter and a digit).
 
-Create your local `.env` file:
+Set the passwords **before** the first start. They are only applied when a database is created: changing `.env` later does **not** change an existing database user. To start over with new passwords, run `docker compose down -v` (this deletes all database data).
 
-```bat
-copy .env.example .env
+## 2. Start the databases
+
 ```
-
-Edit `.env` and configure your database credentials.
-
-**Important:** Do this before the first startup.
-
-### 3. Start the databases
-
-```bat
 docker compose up -d
-```
-
-Check container status:
-
-```bat
 docker compose ps
 ```
 
-Wait until `oracle-free` reports `(healthy)` before connecting to Oracle.
+| Container | Database | Port |
+|---|---|---|
+| `mariadb-oracle-mode` | MariaDB 11.8 | 3306 |
+| `mariadb-oracle-mode-12` | MariaDB 12.3 | 3307 |
+| `oracle-free` | Oracle Database Free (`FREEPDB1`) | 1521 |
 
-The first startup downloads the database images and initializes the databases. This may take some time.
+Both MariaDB servers start with `--sql-mode=ORACLE`. The first start downloads the images and takes a few minutes.
 
-## Connect
+## 3. Run a topic
 
-### Oracle Database Free
+Each topic is a folder in `sql/mariadb/t/<topic>/`:
 
-```bat
-docker exec -it oracle-free sqlplus YOUR_USER/YOUR_PASSWORD@FREEPDB1
+- `<topic>.sql`: the original MariaDB test, made runnable with the `mariadb` client
+- `variations.sql`: our own extra cases
+- `notes.md`: what we ran, the results, and the source commit of the original test
+
+The folder `sql/mariadb/` is mounted in both MariaDB containers as `/scripts`. Open a client (it asks for `MARIADB_ROOT_PASSWORD` from your `.env`):
+
 ```
-
-Replace the credentials with those configured in `.env`.
-
-### MariaDB
-
-```bat
 docker exec -it mariadb-oracle-mode mariadb -uroot -p
 ```
 
-Enter the MariaDB root password from `.env`.
-
-Check Oracle mode:
-
-```sql
-SELECT @@SESSION.sql_mode;
-```
-
-If necessary:
-
-```sql
-SET SESSION sql_mode = 'ORACLE';
-```
-
-## Running SQL files
-
-MariaDB's `SOURCE` command executes SQL files directly from the container filesystem.
-
-Our Docker configuration mounts:
-
-```text
-Host:      ./sql/mariadb/
-Container: /scripts/
-```
-
-### 1. Independent SQL experiments
-
-Connect to MariaDB and select the practice database:
+Then run a topic:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS sql_practice;
 USE sql_practice;
+SOURCE /scripts/t/type_number/type_number.sql;
+SOURCE /scripts/t/type_number/variations.sql;
 ```
 
-Run an individual script:
+Many cases are expected to fail; the client shows the error and goes on with the next statement. Use the server each topic was run on:
+
+| Topic | Container | Database |
+|---|---|---|
+| type_number, type_varchar2, type_date, variables, packages | `mariadb-oracle-mode` (11.8) | sql_practice |
+| func_to_date, sp-anonymous | `mariadb-oracle-mode-12` (12.3) | sql_practice |
+| sp-param | `mariadb-oracle-mode-12` (12.3) | created by the script |
+
+`TO_DATE` only exists from MariaDB 12.3, so func_to_date fails on 11.8. For packages, run `setup_employees.sql` first.
+
+## 4. Run the HR migration
+
+The Oracle originals are in `sql/oracle/human_resources/` (unchanged, with Oracle's `LICENSE.txt`). Our MariaDB versions are in `sql/mariadb/human_resources_migrated/`. In a client on `mariadb-oracle-mode`:
 
 ```sql
-SOURCE /scripts/pra.sql;
-```
-
-Other scripts can be executed similarly:
-
-```sql
-SOURCE /scripts/f1.sql;
-SOURCE /scripts/f2.sql;
-```
-
-Place your practice SQL files inside `sql/mariadb/`.
-
-### 2. HR migration
-
-The HR migration uses a separate database.
-
-```sql
+DROP DATABASE IF EXISTS hr;
+CREATE DATABASE hr;
 USE hr;
-SET SESSION sql_mode = 'ORACLE';
+SOURCE /scripts/human_resources_migrated/hr_create.sql;
+SOURCE /scripts/human_resources_migrated/hr_populate.sql;
+SOURCE /scripts/human_resources_migrated/hr_code.sql;
 ```
 
-Run the migration scripts in order:
+All three should finish without an error. Then check the row counts. They should match Oracle: regions 5, countries 25, locations 23, departments 27, employees 107, jobs 19, job_history 10.
 
 ```sql
-SOURCE /scripts/hr_create.sql;
-SOURCE /scripts/hr_populate.sql;
-SOURCE /scripts/hr_code.sql;
+SELECT 'regions', COUNT(*) FROM regions UNION ALL SELECT 'countries', COUNT(*) FROM countries
+UNION ALL SELECT 'locations', COUNT(*) FROM locations UNION ALL SELECT 'departments', COUNT(*) FROM departments
+UNION ALL SELECT 'employees', COUNT(*) FROM employees UNION ALL SELECT 'jobs', COUNT(*) FROM jobs
+UNION ALL SELECT 'job_history', COUNT(*) FROM job_history;
 ```
 
-**Note:** These scripts modify the HR database. Check their contents before rerunning them.
+On Windows, `run.bat` runs the same three scripts and saves the errors to `logs/final/`.
 
-## Repository structure
+## Repository layout
 
 ```text
-QuerySync/
-│
-├── corpus/                 # Test corpus
-├── logs/                   # Execution logs
-├── official/               # Official reference material
-│
-├── sql/
-│   ├── oracle/              # Original Oracle scripts
-│   └── mariadb/             # MariaDB scripts and experiments
-│
-├── findings.md              # Migration findings and test results
-├── docker-compose.yml
-├── .env.example
-└── README.md
+FINDINGS.md                         results, one section per topic (start here)
+sql/mariadb/t/<topic>/              topic tests: <topic>.sql, variations.sql, notes.md
+sql/mariadb/human_resources_migrated/   HR schema, ported to MariaDB
+sql/oracle/human_resources/         HR schema, Oracle original (Oracle's license)
+sql/future_topics/                  Oracle-only notes for exceptions, sequences, triggers (MariaDB not run yet)
+corpus/                             HR migration diary and summary
+logs/                               error logs of each HR migration step
+docker-compose.yml, .env.example    database setup
 ```
 
-## Documentation
+## How it was made
 
-See [findings.md](findings.md) for:
+We followed the same loop for every topic: copy the upstream test, make it runnable in the `mariadb` client, run it, compare with the `.result` file and with Oracle, then add variations around the edges. For the HR schema we changed one thing at a time, saved the errors of each run in `logs/`, and committed each step. Anything we did not run is labelled as not tested.
 
-- Oracle versus MariaDB compatibility results.
-- SQL and PL/SQL migration issues.
-- Tested features and unsupported syntax.
-- Errors, workarounds and adapted implementations.
-- Ongoing investigations.
+## Team
 
-## Important notes
+QuerySync, Area 18: Bereket Gebrehiwot, Nutsa Bobokhidze, Vrinda Kamboj.
 
-- Never commit your `.env` file or database passwords.
-- Changing `.env` does not automatically update credentials in already initialized database volumes.
-- `docker compose down` stops the containers while preserving database data.
-- **Avoid `docker compose down -v` unless you intentionally want to delete all database volumes and their data.**
+## License
 
-## Project information
+Our work is released under the [MIT License](LICENSE). The Oracle HR sample schema in `sql/oracle/human_resources/` is Oracle's and keeps its own license (`LICENSE.txt` in that folder).
 
-**Project:** QuerySync  
-**Area:** 18 – Oracle Compatibility and Incremental Migration  
-**Reference:** [MariaDB Student Database Projects 2026-09](https://mariadb.org/bachelor_hackathon_2026-09/)
+## Stopping
 
-*Work in progress.*
-
-
-docker exec -it mariadb-oracle-mode mariadb -uroot -p
--- use this for new version 
-    docker exec -it mariadb-oracle-mode-12 mariadb -uroot -p
-USE sql_practice;
-SOURCE /scripts/t/type_varchar2.sql;
+```
+docker compose down      # stops the containers, keeps the data
+docker compose down -v   # also deletes all database data
+```

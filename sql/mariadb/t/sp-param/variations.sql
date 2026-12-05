@@ -133,6 +133,20 @@ SHOW WARNINGS;
 SET sql_mode='ORACLE,STRICT_TRANS_TABLES';
 SELECT LENGTH(fd2(REPEAT('a',4001)));
 SHOW WARNINGS;
+-- D2b: strict mode, argument from a local variable inside a block.
+-- Variable declared VARCHAR(5000), the same as in the Oracle run.
+DELIMITER /
+DECLARE
+  s VARCHAR(5000);
+  r VARCHAR(5000);
+BEGIN
+  s := RPAD('a', 4001, 'a');
+  r := fd2(s);
+  SELECT LENGTH(r);
+END;
+/
+DELIMITER ;
+SHOW WARNINGS;
 SET sql_mode=ORACLE;
 DROP FUNCTION IF EXISTS fd2;
 

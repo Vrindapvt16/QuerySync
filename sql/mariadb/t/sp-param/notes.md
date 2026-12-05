@@ -14,7 +14,7 @@ Status: baseline done for all four parts and matching the .result. Variations ru
 - MariaDB 12.3.3, container mariadb-oracle-mode-12, sql_mode ORACLE (strict blocks use ORACLE,STRICT_TRANS_TABLES). Baseline and variations both ran here.
 - Runnable file: sp-param.sql, run with SOURCE in database sp_param_test (created as latin1, like the original test database)
 - Client connection was utf8mb4 (utf8mb4_uca1400_ai_ci)
-- Oracle checks: container oracle-free (Oracle AI Database 26ai Free 23.26.3, FREEPDB1), SQL*Plus, script oracle_checks.sql
+- Oracle checks: container oracle-free (Oracle AI Database 26ai Free 23.26.3, FREEPDB1), SQL*Plus (the Oracle check script is not kept in the repo)
 
 ## What the test checks
 - MDEV-10596: routine parameters and RETURN can use CHAR, NCHAR, BINARY, VARCHAR, VARCHAR2, NVARCHAR, VARBINARY, RAW without a length.
@@ -97,7 +97,7 @@ Strict mode, character-set blocks (last length that works; the next one gives 14
 - Note 1585 ("same name as a native function") appears on CREATE FUNCTION nocopy and on SELECT nocopy(1). The .result shows it too, and the test comment itself calls it erroneous. Known quirk, not our finding. The warning text is taken from the .result, the terminal only showed "1 warning".
 
 ## Variations
-MariaDB run in one pass (variations.sql). Oracle column: "tested" = run in the Oracle container (oracle_checks.sql); "documentation" = not tested.
+MariaDB run in one pass (variations.sql). Oracle column: "tested" = run in the Oracle container; "documentation" = not tested.
 
 | ID | Input | Oracle | MariaDB | Same? |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@ MariaDB run in one pass (variations.sql). Oracle column: "tested" = run in the O
 | SPP-D1 | CHAR parameter, 2001 chars, SELECT form, non-strict and strict | not compared (SQL context, see D1b) | 2000 + warning 1265 in both modes | not compared |
 | SPP-D1b | same, local variable inside a block, strict | tested: length 2001 | 2000 + warning 1265 | no |
 | SPP-D2 | VARCHAR parameter, 4001 chars, SELECT form, both modes | not compared (SQL context, see D2b) | 4000 + warning 1265 in both modes | not compared |
-| SPP-D2b | same, local variable inside a block, strict | tested: length 4001 | 4000 + warning 1265 | no |
+| SPP-D2b | same, argument from a VARCHAR(5000) variable inside a block, strict | tested: length 4001 | 4000 + warning 1265 (rerun 2026-12-04, variable declared VARCHAR(5000)) | no |
 | SPP-D3 | value of an OUT parameter at entry | NULL (expectation) | NULL; caller's variable is 1 after the call | yes |
 | SPP-D4 | OUT parameter after an unhandled error | tested: v stays 0 | v stays 0 | yes |
 | SPP-D4b | same with OUT NOCOPY | tested: v = 1 | v stays 0 (NOCOPY ignored) | no |
@@ -126,7 +126,7 @@ Notes:
 
 ## Gap candidates (ranked by expected migration impact)
 1. SPP-G1, named notation (S2, S2b, S2c), known. Syntax gap, MariaDB fails in all three forms tested. Oracle accepts `=>` (tested for the CALL-style block form). Common in Oracle code. High impact. Already tracked (see Jira).
-2. SPP-G2, argument truncation (D1b, D2b). MariaDB cuts an argument to 2000 (CHAR) or 4000 (VARCHAR) characters with only warning 1265, also in strict mode, no error. Oracle keeps 2001 for CHAR inside a block (tested). For VARCHAR, MariaDB gives 4000 and Oracle 4001 in the same block form (D2b, tested). Data is lost without an error. High impact. The CHAR cap comes from the mapping chosen in MDEV-10596 (PL/SQL itself allows up to 32k, per MDEV-13919). For VARCHAR, MDEV-13919 describes the length being taken from the actual argument, which D2b does not show.
+2. SPP-G2, argument truncation (D1b, D2b). MariaDB cuts an argument to 2000 (CHAR) or 4000 (VARCHAR) characters with only warning 1265, also in strict mode, no error. Oracle keeps 2001 for CHAR inside a block (tested). For VARCHAR, MariaDB gives 4000 and Oracle 4001 in the same block form (D2b, tested). Data is lost without an error. High impact. The CHAR cap comes from the mapping chosen in MDEV-10596 (PL/SQL itself allows up to 32k, per MDEV-13919). For VARCHAR, MDEV-13919 describes the length being taken from the actual argument. D2b passes a variable declared VARCHAR(5000) and still gets 4000 (rerun on 12.3.3, 2026-12-04), so the cut does not come from the caller's declaration; it comes from the parameter's 4000 default. The Part 2 procedure cases (INOUT, varchar(6000)) do keep 6000. Not tested: whether the difference depends on function vs procedure or IN vs INOUT.
 3. SPP-G3, NOCOPY is ignored (D4b), by design (MDEV-34316). After an unhandled error Oracle with NOCOPY leaves the caller's variable at 1 (tested), MariaDB leaves it at 0. A real behavioral difference, but Oracle's documentation does not guarantee this behavior, so code should not depend on it. Low impact.
 
 ## Low-impact differences
