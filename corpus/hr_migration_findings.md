@@ -234,4 +234,6 @@ Not answered yet. Everything above is the evidence; these are the gaps.
 5. Does granting only `SELECT` on `emp_details_view` keep the intent of `WITH READ ONLY` (finding 4)? Not tested.
 6. Where did the one warning on the seven `CREATE TABLE` statements in an early clean run come from? It could not be reproduced.
 
+Clean reload with the fixed scripts on 2026-12-05 (MariaDB 11.8.9, database `hr`): 0 errors in all three files in `logs/final`, row counts regions 5, countries 25, locations 23, departments 27, employees 107, jobs 19, job_history 10, and `update_job_history` as the only trigger.
+
 Answered on 2026-12-05: the blocked update and `RAISE_APPLICATION_ERROR` (findings 18 and 19), the `UPDATE OF` column list on MariaDB (finding 20), the `SECURE_EMPLOYEES` status in Oracle (finding 18), and a clean reload of all three scripts with 0 errors and matching row counts.
