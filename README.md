@@ -27,6 +27,16 @@ Full results: [FINDINGS.md](FINDINGS.md) (one table per topic) and [corpus/hr_mi
 
 **How to read the results:** *Confirmed* = seen in a run. *Not tested* = documentation or reasoning only. **silent** = no error (at most a warning). Jira checks were quick keyword searches, so we write "no ticket found", never "not reported".
 
+## Where Oracle mode falls short, and what we did not cover
+
+`sql_mode=ORACLE` runs a lot of everyday PL/SQL unchanged, but not everything. From our runs, the gaps fall into three groups:
+
+- **Silent differences** (the riskiest, because nothing fails): `''` is not NULL, plain `NUMBER` is `DOUBLE`, `DATE - DATE` gives 81 instead of 11 days, `TO_DATE` turns an impossible date into NULL instead of an error, and routine arguments are cut at 2000 (CHAR) or 4000 (VARCHAR) characters with only a warning.
+- **Code that fails only when it runs:** `RAISE_APPLICATION_ERROR` does not exist, yet a procedure that calls it loads cleanly. The error (1305) appears the first time the call is reached.
+- **Oracle syntax that is rejected:** `NUMBER(5,-2)`, `NUMBER(*,2)`, `NVARCHAR2`, `VARCHAR2(n CHAR)`, variables and constants in a package spec, and named notation `name => value` (known: MDEV-19915).
+
+**Not covered:** exceptions, cursors, collections and performance were not tested as topics; sequences and triggers only appear inside the HR migration. We ran MariaDB 11.8.9 and 12.3.3 only, each test once, and the HR schema is our only full migration. Where the Oracle side was not run, the notes say so.
+
 ## What we migrated and why
 
 - **Real code, not toy examples.** Oracle's HR sample schema (7 tables, 107 employees, sequences, a view, triggers and procedures) is public, well known, and uses the everyday PL/SQL a real application has. The Oracle original stays untouched; every change is made in a copy and explained in the migration diary.
