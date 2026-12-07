@@ -213,7 +213,6 @@ Our work is released under the [MIT License](LICENSE). The Oracle HR sample sche
 
 ## Stopping
 
-
 ```
 docker compose down      # stops the containers, keeps the data
 docker compose down -v   # also deletes all database data
